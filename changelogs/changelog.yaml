@@ -738,6 +738,14 @@ releases:
     - offline-sync-validate-certs.yml
     - role-assignments-fixes.yml
     release_date: '2026-11-15'
+  4.13.2:
+    changes:
+      bugfixes:
+      - tests/unit/test_no_jinja_self_ref_task_vars.py - Fix pylint's implicit string
+        concatenation sanity failure.
+    fragments:
+    - pylint-implicit-string-concat.yml
+    release_date: '2026-12-01'
   4.2.0:
     changes:
       bugfixes:
