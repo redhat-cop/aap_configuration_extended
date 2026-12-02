@@ -127,6 +127,17 @@ controller_workflows:
 {%       endfor %}
 {%     endif %}
 {%   endif %}
+{%   if node.related.instance_groups is defined %}
+{%     set query_node_instance_groups = query('ansible.platform.gateway_api', node.related.instance_groups,
+                     host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
+                     return_all=true, max_objects=query_controller_api_max_objects) %}
+{%     if query_node_instance_groups | length > 0 %}
+        instance_groups:
+{%       for instance_group in query_node_instance_groups %}
+          - "{{ instance_group.name }}"
+{%       endfor %}
+{%     endif %}
+{%   endif %}
 {% endfor %}
     ask_variables_on_launch: "{{ template_overrides_resources.workflow_job_template[current_workflow_job_templates_asset_value.name].ask_variables_on_launch
                                  | default(template_overrides_global.workflow_template.ask_variables_on_launch)
