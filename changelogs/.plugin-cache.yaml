@@ -35,6 +35,8 @@ plugins:
   callback: {}
   cliconf: {}
   connection: {}
+  eda_event_filter: {}
+  eda_event_source: {}
   filter:
     filetree_as_var:
       description: Emit a Jinja variable reference for an exported filetree field
@@ -86,4 +88,4 @@ plugins:
   strategy: {}
   test: {}
   vars: {}
-version: 4.13.1
+version: 4.13.2
