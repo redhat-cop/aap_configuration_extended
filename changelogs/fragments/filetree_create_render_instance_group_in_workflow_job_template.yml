@@ -1,2 +1,2 @@
 bugfixes:
-  - filetree_create - Add instance_groups attribute to the workflow nodes jinja2 template 
+  - filetree_create - Add instance_groups attribute to the workflow nodes jinja2 template
