@@ -2,8 +2,8 @@
 ---
 controller_inventory_sources: {{ [] if current_inventory_sources_asset_value | length == 0 }}
 {% endif %}
+{% set __empty_values = [None, '', "None", [], {}, [{}]] %}
 {% for inventory_source in current_inventory_sources_asset_value %}
-{%   set __empty_values = [None, '', "None", [], {}, [{}]] %}
   - name: "{{ inventory_source.name }}"
 {%   if template_overrides_resources.inventory_source[inventory_source.name].description
                      | default(template_overrides_global.inventory_source.description)

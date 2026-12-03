@@ -1,7 +1,7 @@
 ---
 gateway_routes: {{ [] if current_gateway_routes_asset_value | length == 0 }}
+{% set __empty_values = [None, '', "None", [], {}, [{}]] %}
 {% for current_route in current_gateway_routes_asset_value %}
-{%   set __empty_values = [None, '', "None", [], {}, [{}]] %}
   - name: "{{ template_overrides_resources.gateway_route[current_route.name].name
                      | default(template_overrides_global.gateway_route.name)
                      | default(current_route.name) }}"
