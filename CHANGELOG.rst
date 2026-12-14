@@ -4,6 +4,14 @@ infra.aap\_configuration\_extended Release Notes
 
 .. contents:: Topics
 
+v4.13.2
+=======
+
+Bugfixes
+--------
+
+- tests/unit/test_no_jinja_self_ref_task_vars.py - Fix pylint's implicit string concatenation sanity failure.
+
 v4.13.1
 =======
 
