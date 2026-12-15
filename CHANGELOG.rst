@@ -4,6 +4,17 @@ infra.aap\_configuration\_extended Release Notes
 
 .. contents:: Topics
 
+v4.13.3
+=======
+
+Bugfixes
+--------
+
+- filetree_create - Add instance_groups attribute to the workflow nodes jinja2 template
+- filetree_create - Fix ``object of type 'NoneType' has no len()`` when exporting Hub collection repositories whose Pulp repository has no remote (e.g. ``published``, ``staging``, ``rejected``), where the API returns ``remote: null``.
+- filetree_create - Leave out ``description`` when it is not set instead of exporting an empty or null value, for credential input sources, applications, groups, inventory sources, teams, gateway routes, and EDA credential types, credentials, decision environments, projects and rulebook activations (https://github.com/redhat-cop/aap_configuration_extended/issues/458).
+- filetree_create - Quote single-line credential input values in the ``controller_credentials`` and ``eda_credentials`` templates so values containing YAML special characters (e.g. a registry username starting with ``|``, or values containing ``: `` or `` #``) no longer produce unparseable YAML such as ``while scanning a block scalar``.
+
 v4.13.2
 =======
 
