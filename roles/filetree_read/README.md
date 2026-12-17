@@ -4,7 +4,7 @@ An ansible role which reads variables from a hierarchical and scalable directory
 
 ## Requirements
 
-This role requires the [awx.awx](https://docs.ansible.com/ansible/latest/collections/awx/awx/index.html) or [ansible.controller](https://console.redhat.com/ansible/automation-hub/repo/published/ansible/controller) Ansible collection.
+This role requires the [ansible.platform](https://console.redhat.com/ansible/automation-hub/repo/published/ansible/platform/) Ansible collection.
 
 ## Tags and path naming (dispatch alignment)
 

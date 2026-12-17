@@ -1,0 +1,6 @@
+---
+major_changes:
+  - Drop the ``ansible.controller`` dependency and require ``ansible.platform`` ``>=2026.12.0,<2027.0.0``. Documentation, lookup examples and CI now use ``ansible.platform`` modules and plugins (``ansible.platform.export``, ``ansible.platform.token``, ``ansible.platform.platform_api``) instead of ``awx.awx`` and ``ansible.controller``.
+breaking_changes:
+  - controller_export_diff - Remove the module. It depended on ``awxkit`` through ``ControllerAWXKitModule`` from ``awx.awx`` or ``ansible.controller``, which ``ansible.platform`` does not provide. Use ``ansible.platform.export`` or the ``filetree_create`` role instead.
+...

@@ -1,9 +1,7 @@
 ---
 collections:
-  # - name: awx.awx
   - name: ansible.platform
+    version: ">=2026.12.0,<2027.0.0"
   - name: ansible.hub
-  - name: ansible.controller
-  - name: ansible.eda
   - name: infra.aap_configuration
 ...

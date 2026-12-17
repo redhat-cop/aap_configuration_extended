@@ -330,7 +330,7 @@ jobs:
       - name: Point Ansible at cached collections
         run: |
           echo "ANSIBLE_COLLECTIONS_PATH=${HOME}/.ansible/collections" >> "${GITHUB_ENV}"
-          test -d "${HOME}/.ansible/collections/ansible_collections/ansible/controller"
+          test -d "${HOME}/.ansible/collections/ansible_collections/ansible/platform"
           test -d "${HOME}/.ansible/collections/ansible_collections/infra/aap_configuration"
 
       - name: Run default pre-commit hooks
