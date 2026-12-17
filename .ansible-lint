@@ -14,8 +14,8 @@ profile: production
 # with verbosity set to 1, its dumping 'unknown file type messages'
 # verbosity: 1
 skip_list:
-  # Skipping fqcn[action] because this collection supports using either the awx.awx or ansible.controller collection
-  #   so a FQCN cannot be used in module names
+  # Skipping fqcn[action] because roles in this collection may call modules from different collections
+  #   so a FQCN cannot always be used in module names
   - fqcn[action]
   - fqcn[keyword]
   - role-name[path]

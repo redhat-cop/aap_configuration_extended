@@ -11,17 +11,17 @@
       and asset.related is defined
       and asset.related.object_roles is defined
       and asset.related.object_roles not in [None, '', 'None'] -%}
-{%- set __object_roles = query('ansible.platform.gateway_api', asset.related.object_roles,
+{%- set __object_roles = query('ansible.platform.platform_api', asset.related.object_roles,
         host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
         return_all=true, max_objects=query_controller_api_max_objects) -%}
 {%- set ns = namespace(roles={}) -%}
 {%- for __role in __object_roles -%}
 {%-   set __role_key = __role.name | lower | regex_replace('[^a-z0-9]+', '') -%}
-{%-   set __users = query('ansible.platform.gateway_api', __role.related.users,
+{%-   set __users = query('ansible.platform.platform_api', __role.related.users,
         host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
         return_all=true, max_objects=query_controller_api_max_objects)
         | map(attribute='username') | list -%}
-{%-   set __teams = query('ansible.platform.gateway_api', __role.related.teams,
+{%-   set __teams = query('ansible.platform.platform_api', __role.related.teams,
         host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
         return_all=true, max_objects=query_controller_api_max_objects)
         | map(attribute='name') | list -%}

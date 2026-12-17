@@ -9,6 +9,10 @@ filetree_gateway_settings: /tmp/filetree_roundtrip_test/input
 filetree_aap_organizations: /tmp/filetree_roundtrip_test/input
 filetree_aap_applications: /tmp/filetree_roundtrip_test/input
 filetree_gateway_http_ports: /tmp/filetree_roundtrip_test/input
+filetree_gateway_ca_certificates: /tmp/filetree_roundtrip_test/input
+filetree_gateway_feature_flags: /tmp/filetree_roundtrip_test/input
+filetree_gateway_service_types: /tmp/filetree_roundtrip_test/input
+filetree_gateway_ui_plugin_routes: /tmp/filetree_roundtrip_test/input
 filetree_gateway_service_clusters: /tmp/filetree_roundtrip_test/input
 filetree_gateway_service_keys: /tmp/filetree_roundtrip_test/input
 filetree_gateway_service_nodes: /tmp/filetree_roundtrip_test/input

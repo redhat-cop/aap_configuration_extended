@@ -1,0 +1,8 @@
+---
+gateway_service_types:
+  - name: "my_service"
+    ping_url: "/api/my_service/v1/ping/"
+    login_path: "/api/my_service/login/"
+    logout_path: "/api/my_service/logout/"
+    service_index_path: "/api/my_service/v1/"
+...

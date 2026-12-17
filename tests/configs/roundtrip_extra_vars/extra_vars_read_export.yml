@@ -10,6 +10,10 @@ filetree_gateway_settings: /tmp/filetree_output_default
 filetree_aap_organizations: /tmp/filetree_output_default
 filetree_aap_applications: /tmp/filetree_output_default
 filetree_gateway_http_ports: /tmp/filetree_output_default
+filetree_gateway_ca_certificates: /tmp/filetree_output_default
+filetree_gateway_feature_flags: /tmp/filetree_output_default
+filetree_gateway_service_types: /tmp/filetree_output_default
+filetree_gateway_ui_plugin_routes: /tmp/filetree_output_default
 filetree_gateway_service_clusters: /tmp/filetree_output_default
 filetree_gateway_service_keys: /tmp/filetree_output_default
 filetree_gateway_service_nodes: /tmp/filetree_output_default

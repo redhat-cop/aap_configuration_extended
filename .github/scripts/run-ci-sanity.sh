@@ -16,8 +16,8 @@ CACHE_COLLECTIONS="${HOME}/.ansible/collections/ansible_collections"
 MATRIX_PYTHON="${MATRIX_PYTHON:-$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')}"
 TREE="${ROOT}/.ci-ansible-collections"
 
-if [[ ! -d "${CACHE_COLLECTIONS}/ansible/controller" ]]; then
-  echo "::error::Cached ansible.controller missing at ${CACHE_COLLECTIONS}/ansible/controller"
+if [[ ! -d "${CACHE_COLLECTIONS}/ansible/platform" ]]; then
+  echo "::error::Cached ansible.platform missing at ${CACHE_COLLECTIONS}/ansible/platform"
   exit 1
 fi
 
@@ -57,7 +57,7 @@ done
 shopt -u nullglob
 
 test -d "${TREE}/ansible_collections/infra/aap_configuration_extended/plugins"
-test -e "${TREE}/ansible_collections/ansible/controller"
+test -e "${TREE}/ansible_collections/ansible/platform"
 test -e "${TREE}/ansible_collections/infra/aap_configuration"
 echo "Collection tree ready at ${TREE}/ansible_collections"
 echo "::endgroup::"

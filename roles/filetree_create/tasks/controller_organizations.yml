@@ -1,7 +1,7 @@
 ---
 - name: "Get current Organizations from the API"
   ansible.builtin.set_fact:
-    orgs_lookvar: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/organizations/',
+    orgs_lookvar: "{{ query('ansible.platform.platform_api', 'api/controller/v2/organizations/',
                             query_params=(query_params | combine({'name': organization_name} if organization_name is defined else {},
                               {'id': controller_organization_id} if controller_organization_id is defined and organization_name is not defined else {})),
                             host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
@@ -28,27 +28,27 @@
         marker: ""
         block: "{{ lookup('template', 'templates/controller_organizations.j2') }}"
       vars:
-        query_galaxy_credentials: "{{ query('ansible.platform.gateway_api', current_organization.related.galaxy_credentials,
+        query_galaxy_credentials: "{{ query('ansible.platform.platform_api', current_organization.related.galaxy_credentials,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects)
                          if current_organization.related.galaxy_credentials is defined else [] }}"
-        query_instance_groups: "{{ query('ansible.platform.gateway_api', current_organization.related.instance_groups,
+        query_instance_groups: "{{ query('ansible.platform.platform_api', current_organization.related.instance_groups,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects)
                          if current_organization.related.instance_groups is defined else [] }}"
-        query_notification_error: "{{ query('ansible.platform.gateway_api', current_organization.related.notification_templates_error,
+        query_notification_error: "{{ query('ansible.platform.platform_api', current_organization.related.notification_templates_error,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects)
                          if current_organization.related.notification_templates_error is defined else [] }}"
-        query_notification_started: "{{ query('ansible.platform.gateway_api', current_organization.related.notification_templates_started,
+        query_notification_started: "{{ query('ansible.platform.platform_api', current_organization.related.notification_templates_started,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects)
                          if current_organization.related.notification_templates_started is defined else [] }}"
-        query_notification_success: "{{ query('ansible.platform.gateway_api', current_organization.related.notification_templates_success,
+        query_notification_success: "{{ query('ansible.platform.platform_api', current_organization.related.notification_templates_success,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects)
                          if current_organization.related.notification_templates_success is defined else [] }}"
-        query_notification_approvals: "{{ query('ansible.platform.gateway_api', current_organization.related.notification_templates_approvals,
+        query_notification_approvals: "{{ query('ansible.platform.platform_api', current_organization.related.notification_templates_approvals,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects)
                          if current_organization.related.notification_templates_approvals is defined else [] }}"
@@ -88,27 +88,27 @@
         mode: '0644'
       vars:
         __dest: "{{ output_path }}/{{ current_organization.name | infra.aap_configuration_extended.filetree_safe_path_component }}/controller_organization.yaml"
-        query_galaxy_credentials: "{{ query('ansible.platform.gateway_api', current_organization.related.galaxy_credentials,
+        query_galaxy_credentials: "{{ query('ansible.platform.platform_api', current_organization.related.galaxy_credentials,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects)
                          if current_organization.related.galaxy_credentials is defined else [] }}"
-        query_instance_groups: "{{ query('ansible.platform.gateway_api', current_organization.related.instance_groups,
+        query_instance_groups: "{{ query('ansible.platform.platform_api', current_organization.related.instance_groups,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects)
                          if current_organization.related.instance_groups is defined else [] }}"
-        query_notification_error: "{{ query('ansible.platform.gateway_api', current_organization.related.notification_templates_error,
+        query_notification_error: "{{ query('ansible.platform.platform_api', current_organization.related.notification_templates_error,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects)
                          if current_organization.related.notification_templates_error is defined else [] }}"
-        query_notification_started: "{{ query('ansible.platform.gateway_api', current_organization.related.notification_templates_started,
+        query_notification_started: "{{ query('ansible.platform.platform_api', current_organization.related.notification_templates_started,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects)
                          if current_organization.related.notification_templates_started is defined else [] }}"
-        query_notification_success: "{{ query('ansible.platform.gateway_api', current_organization.related.notification_templates_success,
+        query_notification_success: "{{ query('ansible.platform.platform_api', current_organization.related.notification_templates_success,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects)
                          if current_organization.related.notification_templates_success is defined else [] }}"
-        query_notification_approvals: "{{ query('ansible.platform.gateway_api', current_organization.related.notification_templates_approvals,
+        query_notification_approvals: "{{ query('ansible.platform.platform_api', current_organization.related.notification_templates_approvals,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects)
                          if current_organization.related.notification_templates_approvals is defined else [] }}"

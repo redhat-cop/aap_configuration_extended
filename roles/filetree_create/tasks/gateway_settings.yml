@@ -3,7 +3,7 @@
   block:
     - name: "Query gateway settings/changed"
       ansible.builtin.set_fact:
-        all_settings: "{{ query('ansible.platform.gateway_api', 'api/gateway/v1/settings/changed/',
+        all_settings: "{{ query('ansible.platform.platform_api', 'api/gateway/v1/settings/changed/',
                                 host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                 return_all=true, max_objects=query_gateway_api_max_objects)
                            }}"
@@ -12,7 +12,7 @@
   rescue:
     - name: "Fallback to gateway settings/all when changed endpoint is unavailable"
       ansible.builtin.set_fact:
-        all_settings: "{{ query('ansible.platform.gateway_api', 'api/gateway/v1/settings/all/',
+        all_settings: "{{ query('ansible.platform.platform_api', 'api/gateway/v1/settings/all/',
                                 host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                 return_all=true, max_objects=query_gateway_api_max_objects)
                            }}"

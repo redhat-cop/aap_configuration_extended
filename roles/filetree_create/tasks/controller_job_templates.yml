@@ -1,7 +1,7 @@
 ---
 - name: "Get current Job Templates from the API"
   ansible.builtin.set_fact:
-    job_templates_lookvar: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/job_templates/',
+    job_templates_lookvar: "{{ query('ansible.platform.platform_api', 'api/controller/v2/job_templates/',
                                      query_params=(query_params | combine({'organization': controller_organization_id} if controller_organization_id is defined else {},
                                                                           {'project': project_id} if project_id is defined else {},
                                                                           {'name': job_template_name} if job_template_name is defined else {},
@@ -45,7 +45,7 @@
 
     - name: "Query labels related to the Job Template"
       ansible.builtin.set_fact:
-        related_label_names: "{{ query('ansible.platform.gateway_api', __related_jt.related.labels,
+        related_label_names: "{{ query('ansible.platform.platform_api', __related_jt.related.labels,
                                        host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                        return_all=true, max_objects=query_controller_api_max_objects)
                                 | map(attribute='name') | list }}"
@@ -53,13 +53,13 @@
 
     - name: "Query notification templates related to the Job Template"
       ansible.builtin.set_fact:
-        related_notification_template_names: "{{ (query('ansible.platform.gateway_api', __related_jt.related.notification_templates_error,
+        related_notification_template_names: "{{ (query('ansible.platform.platform_api', __related_jt.related.notification_templates_error,
                   host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                   return_all=true, max_objects=query_controller_api_max_objects)
-            + query('ansible.platform.gateway_api', __related_jt.related.notification_templates_started,
+            + query('ansible.platform.platform_api', __related_jt.related.notification_templates_started,
                     host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                     return_all=true, max_objects=query_controller_api_max_objects)
-            + query('ansible.platform.gateway_api', __related_jt.related.notification_templates_success,
+            + query('ansible.platform.platform_api', __related_jt.related.notification_templates_success,
                     host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                     return_all=true, max_objects=query_controller_api_max_objects)) | map(attribute='name') | list | unique }}"
       no_log: "{{ controller_configuration_filetree_create_secure_logging }}"
@@ -67,7 +67,7 @@
     - name: "Fetch related project details for extra dependencies"
       when: related_project_name is defined
       ansible.builtin.set_fact:
-        related_project_detail: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/projects/',
+        related_project_detail: "{{ query('ansible.platform.platform_api', 'api/controller/v2/projects/',
                                           query_params={'name': related_project_name},
                                           host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                           return_all=true, max_objects=query_controller_api_max_objects)
@@ -93,7 +93,7 @@
         - name: "Query related credentials by name"
           when: (related_credential_names | default([]) | length) > 0
           ansible.builtin.set_fact:
-            related_credentials_detail: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/credentials/',
+            related_credentials_detail: "{{ query('ansible.platform.platform_api', 'api/controller/v2/credentials/',
                                                   query_params={'name__in': related_credential_names | join(',')},
                                                   host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                   return_all=true, max_objects=query_controller_api_max_objects) }}"
@@ -113,7 +113,7 @@
         - name: "Query related execution environments by name"
           when: (related_ee_names | default([]) | length) > 0
           ansible.builtin.set_fact:
-            related_ees_detail: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/execution_environments/',
+            related_ees_detail: "{{ query('ansible.platform.platform_api', 'api/controller/v2/execution_environments/',
                                           query_params={'name__in': related_ee_names | join(',')},
                                           host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                           return_all=true, max_objects=query_controller_api_max_objects) }}"
@@ -135,11 +135,11 @@
         - name: "Re-query credentials after EE credential extension"
           when: (related_credential_names | default([]) | length) > 0
           ansible.builtin.set_fact:
-            related_credentials_detail: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/credentials/',
+            related_credentials_detail: "{{ query('ansible.platform.platform_api', 'api/controller/v2/credentials/',
                                                   query_params={'name__in': related_credential_names | join(',')},
                                                   host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                   return_all=true, max_objects=query_controller_api_max_objects) }}"
-            related_credential_type_names: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/credentials/',
+            related_credential_type_names: "{{ query('ansible.platform.platform_api', 'api/controller/v2/credentials/',
                                                      query_params={'name__in': related_credential_names | join(',')},
                                                      host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                      return_all=true, max_objects=query_controller_api_max_objects)
@@ -197,7 +197,7 @@
       block:
         - name: "Query inventory by name to resolve inventory sources"
           ansible.builtin.set_fact:
-            related_inventory_detail: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/inventories/',
+            related_inventory_detail: "{{ query('ansible.platform.platform_api', 'api/controller/v2/inventories/',
                                                 query_params={'name': related_inventory_name},
                                                 host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                 return_all=true, max_objects=query_controller_api_max_objects)
@@ -206,7 +206,7 @@
 
         - name: "Query inventory sources for related inventory"
           ansible.builtin.set_fact:
-            related_inventory_sources: "{{ query('ansible.platform.gateway_api',
+            related_inventory_sources: "{{ query('ansible.platform.platform_api',
                                                  related_inventory_detail.related.inventory_sources,
                                                  host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                  return_all=true, max_objects=query_controller_api_max_objects) }}"
@@ -270,19 +270,19 @@
         job_template_organization: "{{ current_job_templates_asset_value.summary_fields.organization.name | default(organization) }}"
         job_template_id: "{{ current_job_templates_asset_value.id }}"
         job_template_name: "{{ current_job_templates_asset_value.name | infra.aap_configuration_extended.filetree_safe_path_component }}"
-        query_labels: "{{ query('ansible.platform.gateway_api', current_job_templates_asset_value.related.labels,
+        query_labels: "{{ query('ansible.platform.platform_api', current_job_templates_asset_value.related.labels,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects) }}"
-        query_notification_error: "{{ query('ansible.platform.gateway_api', current_job_templates_asset_value.related.notification_templates_error,
+        query_notification_error: "{{ query('ansible.platform.platform_api', current_job_templates_asset_value.related.notification_templates_error,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects) }}"
-        query_notification_started: "{{ query('ansible.platform.gateway_api', current_job_templates_asset_value.related.notification_templates_started,
+        query_notification_started: "{{ query('ansible.platform.platform_api', current_job_templates_asset_value.related.notification_templates_started,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects) }}"
-        query_notification_success: "{{ query('ansible.platform.gateway_api', current_job_templates_asset_value.related.notification_templates_success,
+        query_notification_success: "{{ query('ansible.platform.platform_api', current_job_templates_asset_value.related.notification_templates_success,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects) }}"
-        query_instance_groups: "{{ query('ansible.platform.gateway_api', current_job_templates_asset_value.related.instance_groups,
+        query_instance_groups: "{{ query('ansible.platform.platform_api', current_job_templates_asset_value.related.instance_groups,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects) }}"
         last_job_template: "{{ current_job_template_index == ((job_templates_lookvar | length) - 1) }}"
@@ -330,19 +330,19 @@
         job_template_id: "{{ current_job_templates_asset_value.id }}"
         job_template_name: "{{ current_job_templates_asset_value.name | infra.aap_configuration_extended.filetree_safe_path_component }}"
         __dest: "{{ output_path }}/{{ job_template_organization | infra.aap_configuration_extended.filetree_safe_path_component }}/{{ filetree_create_controller_templates }}/{{ (job_template_id ~ '_') if not (omit_id | default(false) | bool) else '' }}{{ job_template_name | infra.aap_configuration_extended.filetree_safe_path_component }}.yaml"
-        query_labels: "{{ query('ansible.platform.gateway_api', current_job_templates_asset_value.related.labels,
+        query_labels: "{{ query('ansible.platform.platform_api', current_job_templates_asset_value.related.labels,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects) }}"
-        query_notification_error: "{{ query('ansible.platform.gateway_api', current_job_templates_asset_value.related.notification_templates_error,
+        query_notification_error: "{{ query('ansible.platform.platform_api', current_job_templates_asset_value.related.notification_templates_error,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects) }}"
-        query_notification_started: "{{ query('ansible.platform.gateway_api', current_job_templates_asset_value.related.notification_templates_started,
+        query_notification_started: "{{ query('ansible.platform.platform_api', current_job_templates_asset_value.related.notification_templates_started,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects) }}"
-        query_notification_success: "{{ query('ansible.platform.gateway_api', current_job_templates_asset_value.related.notification_templates_success,
+        query_notification_success: "{{ query('ansible.platform.platform_api', current_job_templates_asset_value.related.notification_templates_success,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects) }}"
-        query_instance_groups: "{{ query('ansible.platform.gateway_api', current_job_templates_asset_value.related.instance_groups,
+        query_instance_groups: "{{ query('ansible.platform.platform_api', current_job_templates_asset_value.related.instance_groups,
                          host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                          return_all=true, max_objects=query_controller_api_max_objects) }}"
       loop: "{{ job_templates_lookvar }}"
