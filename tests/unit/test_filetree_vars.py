@@ -113,58 +113,75 @@ class TestFiletreeVarsFilters(unittest.TestCase):
             for o in objects
         ]
 
-    def test_collisions_names_differing_only_in_punctuation_or_case(self):
-        objects = [self._cred("RH Insights"), self._cred("RH-Insights"), self._cred("rh insights"), self._cred("Other")]
+    def test_collisions_same_name_in_two_scopes_get_scope_before_name(self):
+        objects = [self._cred("GitHub", "Org A"), self._cred("GitHub", "Org B"), self._cred("Other")]
         self.assertEqual(
             self.mod.filetree_var_collisions(objects, "name", "summary_fields.organization.name"),
-            ["Default/RH Insights", "Default/RH-Insights", "Default/rh insights"],
+            {"Org A/GitHub": "org_a_github", "Org B/GitHub": "org_b_github"},
+        )
+        self.assertEqual(
+            self._names(objects),
+            [
+                "vaulted_controller_credentials_org_a_github_password",
+                "vaulted_controller_credentials_org_b_github_password",
+                "vaulted_controller_credentials_other_password",
+            ],
         )
 
-    def test_collisions_same_name_in_two_scopes(self):
-        objects = [self._cred("GitHub", "Org A"), self._cred("GitHub", "Org B")]
+    def test_collisions_in_same_scope_spell_out_case_and_punctuation(self):
+        objects = [self._cred("RH Insights"), self._cred("RH-Insights"), self._cred("rh insights"), self._cred("Other")]
         self.assertEqual(
-            self.mod.filetree_var_collisions(objects, "name", "summary_fields.organization.name"),
-            ["Org A/GitHub", "Org B/GitHub"],
+            self._names(objects),
+            [
+                "vaulted_controller_credentials_Default_RH_Insights_password",
+                "vaulted_controller_credentials_Default_RH_dash_Insights_password",
+                "vaulted_controller_credentials_Default_rh_insights_password",
+                "vaulted_controller_credentials_other_password",
+            ],
         )
+        # Independent of list order.
+        self.assertEqual(self._names(list(reversed(objects))), list(reversed(self._names(objects))))
+
+    def test_collisions_only_spell_out_where_scope_is_not_enough(self):
+        objects = [self._cred("RH Insights", "Org A"), self._cred("RH-Insights", "Org B")]
+        self.assertEqual(
+            self._names(objects),
+            [
+                "vaulted_controller_credentials_org_a_rh_insights_password",
+                "vaulted_controller_credentials_org_b_rh_insights_password",
+            ],
+        )
+
+    def test_scoped_name_clashing_with_plain_name_is_spelled_out(self):
+        objects = [self._cred("GitHub", "Org"), self._cred("github", "Other"), self._cred("Org GitHub", "Other")]
+        names = self._names(objects)
+        self.assertEqual(len(set(names)), 3)
+        self.assertEqual(names[0], "vaulted_controller_credentials_Org_GitHub_password")
+        self.assertEqual(names[2], "vaulted_controller_credentials_org_github_password")
 
     def test_collisions_none_when_unique(self):
         objects = [self._cred("A"), self._cred("B"), {"name": None}, "not-a-dict", {"no_name": 1}]
-        self.assertEqual(self.mod.filetree_var_collisions(objects, "name", "summary_fields.organization.name"), [])
-        self.assertEqual(self.mod.filetree_var_collisions(None), [])
+        self.assertEqual(self.mod.filetree_var_collisions(objects, "name", "summary_fields.organization.name"), {})
+        self.assertEqual(self.mod.filetree_var_collisions(None), {})
 
-    def test_collisions_missing_scope_path_is_empty_scope(self):
+    def test_collisions_without_scope_keep_case(self):
         objects = [{"name": "EE"}, {"name": "ee"}]
-        self.assertEqual(self.mod.filetree_var_collisions(objects, "name", "summary_fields.organization.name"), ["/EE", "/ee"])
-
-    def test_colliding_objects_get_distinct_stable_names(self):
-        objects = [self._cred("RH Insights"), self._cred("RH-Insights"), self._cred("Other")]
-        names = self._names(objects)
-        self.assertEqual(len(set(names)), 3)
-        self.assertRegex(names[0], r"^vaulted_controller_credentials_rh_insights_[0-9a-f]{6}_password$")
-        self.assertRegex(names[1], r"^vaulted_controller_credentials_rh_insights_[0-9a-f]{6}_password$")
-        # Objects that don't collide keep the historical name.
-        self.assertEqual(names[2], "vaulted_controller_credentials_other_password")
-        # Stable across runs and independent of list order.
-        self.assertEqual(self._names(list(reversed(objects))), list(reversed(names)))
-
-    def test_same_name_in_two_scopes_gets_distinct_names(self):
-        names = self._names([self._cred("GitHub", "Org A"), self._cred("GitHub", "Org B")])
-        self.assertNotEqual(names[0], names[1])
+        self.assertEqual(
+            self.mod.filetree_var_collisions(objects, "name", "summary_fields.organization.name"),
+            {"/EE": "EE", "/ee": "ee"},
+        )
 
     def test_var_name_without_collisions_is_unchanged(self):
-        self.assertEqual(
-            self.mod.filetree_var_name("controller_credentials", "RH Insights", "password", "vaulted", "Default", []),
-            "vaulted_controller_credentials_rh_insights_password",
-        )
-        self.assertEqual(
-            self.mod.filetree_var_name("controller_credentials", "RH Insights", "password", "vaulted", "Default", None),
-            "vaulted_controller_credentials_rh_insights_password",
-        )
+        for collisions in ([], {}, None):
+            self.assertEqual(
+                self.mod.filetree_var_name("controller_credentials", "RH Insights", "password", "vaulted", "Default", collisions),
+                "vaulted_controller_credentials_rh_insights_password",
+            )
 
     def test_as_var_passes_scope_and_collisions(self):
-        collisions = ["Default/RH Insights", "Default/RH-Insights"]
-        result = self.mod.filetree_as_var("", "controller_credentials", "RH Insights", "password", True, "vault", "Default", collisions)
-        self.assertRegex(result, r"^\{\{ vault_controller_credentials_rh_insights_[0-9a-f]{6}_password \}\}$")
+        collisions = {"Org A/GitHub": "org_a_github", "Org B/GitHub": "org_b_github"}
+        result = self.mod.filetree_as_var("", "controller_credentials", "GitHub", "password", True, "vault", "Org A", collisions)
+        self.assertEqual(result, "{{ vault_controller_credentials_org_a_github_password }}")
 
     def test_filter_module_registers_collisions_filter(self):
         self.assertIn("filetree_var_collisions", self.mod.FilterModule().filters())

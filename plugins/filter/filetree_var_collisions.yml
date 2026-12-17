@@ -7,8 +7,14 @@ DOCUMENTATION:
       character with C(_), and don't include the organization or inventory. So objects whose names differ
       only in case or punctuation (C(RH Insights) and C(RH-Insights)), or that share a name in different
       scopes (the same credential name in two organizations), would get the same variable and the same value.
-    - Returns the identities (C(scope/name)) of those objects. Pass the result as O(filetree_var_name#filter:collisions)
-      to give each of them a distinct name.
+    - Returns a mapping of the identity (C(scope/name)) of each of those objects to the name fragment it gets
+      instead. The fragment is the sanitized scope followed by the sanitized name (C(org_a_github)), so it can
+      be worked out from the object's organization and name.
+    - When that is still not unique (names in the same scope that differ only in case or punctuation, or a
+      scoped name that matches another object's name), the fragment keeps the case of the scope and name and spells
+      out punctuation instead (C(RH-Insights) in C(Default) becomes C(Default_RH_dash_Insights)). A space becomes
+      C(_); other characters become C(_<word>_), for example C(_dash_), C(_dot_), C(_underscore_), C(_slash_).
+    - Pass the result as O(filetree_var_name#filter:collisions) to give each of them a distinct name.
   positional: name_attr, scope_attr
   options:
     _input:
@@ -28,11 +34,11 @@ EXAMPLES: |
   - name: Find credentials whose exported variable names would collide
     ansible.builtin.set_fact:
       __collisions: "{{ credentials | infra.aap_configuration_extended.filetree_var_collisions('name', 'summary_fields.organization.name') }}"
-    # => ['Default/RH Insights', 'Default/RH-Insights']
+    # => {'Default/RH Insights': 'Default_RH_Insights', 'Default/RH-Insights': 'Default_RH_dash_Insights',
+    #     'Org A/GitHub': 'org_a_github', 'Org B/GitHub': 'org_b_github'}
 
 RETURN:
   _value:
-    description: Sorted C(scope/name) identities of the colliding objects (empty when there are none).
-    type: list
-    elements: str
+    description: C(scope/name) identity of each colliding object mapped to its variable name fragment (empty when there are none).
+    type: dict
 ...

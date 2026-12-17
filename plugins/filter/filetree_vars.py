@@ -5,13 +5,47 @@ from __future__ import absolute_import, division, print_function
 
 __metaclass__ = type
 
-import hashlib
 import re
+import string
+
+_SAFE_CHARS = frozenset(string.ascii_letters + string.digits)
+_PUNCTUATION_WORDS = {
+    "-": "dash",
+    "_": "underscore",
+    ".": "dot",
+    "/": "slash",
+    "\\": "backslash",
+    ":": "colon",
+    ",": "comma",
+    "@": "at",
+    "&": "and",
+    "+": "plus",
+    "#": "hash",
+    "(": "lparen",
+    ")": "rparen",
+    "[": "lbracket",
+    "]": "rbracket",
+    "'": "quote",
+    '"': "dquote",
+}
 
 
 def _sanitize(value):
     """Normalize a name/field to a safe Ansible variable fragment."""
     return re.sub(r"[^a-z0-9]", "_", str(value).lower())
+
+
+def _spell(value):
+    """Like ``_sanitize`` but keeps case and spells out punctuation (``RH-Insights`` -> ``RH_dash_Insights``)."""
+    out = []
+    for char in str(value):
+        if char in _SAFE_CHARS:
+            out.append(char)
+        elif char == " ":
+            out.append("_")
+        else:
+            out.append("_{0}_".format(_PUNCTUATION_WORDS.get(char, "u{0:04x}".format(ord(char)))))
+    return "".join(out)
 
 
 def _dig(obj, path):
@@ -28,20 +62,27 @@ def _collision_key(scope, name):
     return "{0}/{1}".format("" if scope is None else scope, name)
 
 
-def _collision_suffix(scope, name):
-    """Short, stable suffix that tells colliding objects apart."""
-    return hashlib.sha256(_collision_key(scope, name).encode("utf-8")).hexdigest()[:6]
+def _scoped_fragment(scope, name, spell=False):
+    """Variable fragment for a colliding object: ``<scope>_<name>``, or just the name without a scope."""
+    convert = _spell if spell else _sanitize
+    if scope is None or scope == "":
+        return convert(name)
+    return "{0}_{1}".format(convert(scope), convert(name))
 
 
 def filetree_var_collisions(objects, name_attr="name", scope_attr=None):
     """
-    Return the identities (``scope/name``) of objects whose variable names would collide.
+    Return ``{scope/name: fragment}`` for objects whose variable names would collide.
 
     Two objects collide when their names sanitize to the same fragment: names that differ
     only in case or punctuation (``RH Insights`` / ``RH-Insights``), or the same name in two
-    scopes (for example two organizations). Pass the result to ``filetree_var_name`` /
-    ``filetree_as_var`` (``collisions``) so those objects get a distinguishing suffix.
+    scopes (for example two organizations). Each of them gets the sanitized scope before the
+    name (``default_rh_insights``). If that is still not unique (same scope, names that only
+    differ in case or punctuation), case is kept and punctuation is spelled out instead
+    (``Default_RH_dash_Insights``). Pass the result to ``filetree_var_name`` /
+    ``filetree_as_var`` (``collisions``).
     """
+    entries = {}
     groups = {}
     for obj in objects or []:
         if not isinstance(obj, dict):
@@ -50,21 +91,35 @@ def filetree_var_collisions(objects, name_attr="name", scope_attr=None):
         if name is None or name == "":
             continue
         scope = _dig(obj, scope_attr) if scope_attr else None
-        groups.setdefault(_sanitize(name), set()).add(_collision_key(scope, name))
-    return sorted(key for keys in groups.values() if len(keys) > 1 for key in keys)
+        key = _collision_key(scope, name)
+        entries[key] = (scope, name)
+        groups.setdefault(_sanitize(name), set()).add(key)
+
+    colliding = set(key for keys in groups.values() if len(keys) > 1 for key in keys)
+    fragments = dict((key, _scoped_fragment(*entries[key])) for key in colliding)
+
+    usage = {}
+    for key, (scope, name) in entries.items():
+        fragment = fragments.get(key, _sanitize(name))
+        usage[fragment] = usage.get(fragment, 0) + 1
+    for key in colliding:
+        if usage[fragments[key]] > 1:
+            fragments[key] = _scoped_fragment(*entries[key], spell=True)
+    return dict(sorted(fragments.items()))
 
 
 def filetree_var_name(object_type, name, field, prefix="vaulted", scope=None, collisions=None):
     """
     Build the canonical variable name for an exported field.
 
-    When the object is listed in ``collisions`` (see ``filetree_var_collisions``), a short
-    hash of its scope and exact name is added after the name, so objects whose names would
-    otherwise map to the same variable each get their own. Other names are unchanged.
+    When the object is listed in ``collisions`` (see ``filetree_var_collisions``), its scope is
+    added before the name, so objects whose names would otherwise map to the same variable each
+    get their own. Other names are unchanged.
     """
     fragment = _sanitize(name)
-    if collisions and _collision_key(scope, name) in set(collisions):
-        fragment = "{0}_{1}".format(fragment, _collision_suffix(scope, name))
+    key = _collision_key(scope, name)
+    if collisions and key in collisions:
+        fragment = collisions[key] if isinstance(collisions, dict) else _scoped_fragment(scope, name)
     return "{0}_{1}_{2}_{3}".format(
         prefix,
         object_type,
