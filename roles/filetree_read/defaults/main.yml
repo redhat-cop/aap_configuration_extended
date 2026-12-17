@@ -32,6 +32,10 @@ filetree_gateway_role_definitions: "{{ dir_orgs_vars }}/{{ orgs }}/env/{{ env }}
 filetree_gateway_role_team_assignments: "{{ dir_orgs_vars }}/{{ orgs }}/env/{{ env }}/gateway_role_team_assignments.d/"
 filetree_gateway_role_user_assignments: "{{ dir_orgs_vars }}/{{ orgs }}/env/{{ env }}/gateway_role_user_assignments.d/"
 filetree_gateway_routes: "{{ dir_orgs_vars }}/{{ orgs }}/env/{{ env }}/gateway_routes.d/"
+filetree_gateway_ca_certificates: "{{ dir_orgs_vars }}/{{ orgs }}/env/{{ env }}/gateway_ca_certificates.d/"
+filetree_gateway_feature_flags: "{{ dir_orgs_vars }}/{{ orgs }}/env/{{ env }}/gateway_feature_flags.d/"
+filetree_gateway_service_types: "{{ dir_orgs_vars }}/{{ orgs }}/env/{{ env }}/gateway_service_types.d/"
+filetree_gateway_ui_plugin_routes: "{{ dir_orgs_vars }}/{{ orgs }}/env/{{ env }}/gateway_ui_plugin_routes.d/"
 
 # Legacy aap_* path vars — search preferred gateway_* dirs, legacy aap_* trees,
 # and filetree_create output dirs (controller_teams.d / controller_users.d / aap_applications.d).
@@ -107,6 +111,10 @@ controller_configuration_filetree_read_tasks:
   - {name: gateway_role_team_assignments, var: gateway_role_team_assignments, tags: [role_team_assignments, gateway_role_team_assignments]}
   - {name: gateway_role_user_assignments, var: gateway_role_user_assignments, tags: [role_user_assignments, gateway_role_user_assignments]}
   - {name: gateway_routes, var: gateway_routes, tags: [routes, gateway_routes]}
+  - {name: gateway_ca_certificates, var: gateway_ca_certificates, tags: [ca_certificates, gateway_ca_certificates]}
+  - {name: gateway_feature_flags, var: gateway_feature_flags, tags: [feature_flags, gateway_feature_flags]}
+  - {name: gateway_service_types, var: gateway_service_types, tags: [service_types, gateway_service_types]}
+  - {name: gateway_ui_plugin_routes, var: gateway_ui_plugin_routes, tags: [ui_plugin_routes, gateway_ui_plugin_routes]}
 
   # Controller tasks
   - {name: controller_settings, var: controller_settings, tags: [settings, controller_settings]}

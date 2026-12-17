@@ -1,0 +1,6 @@
+---
+minor_changes:
+  - filetree_create - Export gateway feature flags, service types and UI plugin routes (``gateway_feature_flags``, ``gateway_service_types``, ``gateway_ui_plugin_routes``).
+  - filetree_read - Read ``gateway_ca_certificates``, ``gateway_feature_flags``, ``gateway_service_types`` and ``gateway_ui_plugin_routes`` definitions, matching the new roles in infra.aap_configuration. CA certificates are not exported because the API does not return the PEM data.
+  - aap_rules_validation - Add schemas and dispatch entries for the new gateway_ca_certificates, gateway_feature_flags, gateway_service_types and gateway_ui_plugin_routes resources.
+...

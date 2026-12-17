@@ -1,0 +1,5 @@
+---
+gateway_feature_flags:
+  - name: "FEATURE_EXAMPLE_ENABLED"
+    value: "True"
+...

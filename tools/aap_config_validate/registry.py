@@ -36,9 +36,24 @@ GATEWAY_DISPATCH: List[DispatchEntry] = [
         tags=["applications", "gateway_applications"],
     ),
     DispatchEntry(
+        role="gateway_ca_certificates",
+        var="gateway_ca_certificates",
+        tags=["ca_certificates", "gateway_ca_certificates"],
+    ),
+    DispatchEntry(
+        role="gateway_feature_flags",
+        var="gateway_feature_flags",
+        tags=["feature_flags", "gateway_feature_flags"],
+    ),
+    DispatchEntry(
         role="gateway_http_ports",
         var="gateway_http_ports",
         tags=["http_ports", "gateway_http_ports"],
+    ),
+    DispatchEntry(
+        role="gateway_service_types",
+        var="gateway_service_types",
+        tags=["service_types", "gateway_service_types"],
     ),
     DispatchEntry(
         role="gateway_service_clusters",
@@ -78,6 +93,7 @@ GATEWAY_DISPATCH: List[DispatchEntry] = [
         tags=["role_user_assignments", "gateway_role_user_assignments"],
     ),
     DispatchEntry(role="gateway_routes", var="gateway_routes", tags=["routes", "gateway_routes"]),
+    DispatchEntry(role="gateway_ui_plugin_routes", var="gateway_ui_plugin_routes", tags=["ui_plugin_routes", "gateway_ui_plugin_routes"]),
 ]
 
 HUB_DISPATCH: List[DispatchEntry] = [

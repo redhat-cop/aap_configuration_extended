@@ -1,0 +1,37 @@
+---
+- name: "Get list of files inside {{ filetree_gateway_ca_certificates }}"
+  ansible.builtin.find:
+    paths: "{{ filetree_gateway_ca_certificates }}"
+    file_type: file
+    patterns: "{{ filetree_controller_include | default(omit) }}"
+    excludes: "{{ filetree_controller_exclude | default(omit) }}"
+    use_regex: "{{ filetree_controller_regex | default(false) }}"
+    contains: "gateway_ca_certificates:"
+    read_whole_file: true
+    recurse: true
+  register: __list_files_gateway_ca_certificates
+
+- name: "Read CA Certificates definitions"
+  ansible.builtin.include_vars:
+    file: "{{ __read_ca_certificates_definitions_item.path }}"
+  loop: "{{ __list_files_gateway_ca_certificates.files }}"
+  loop_control:
+    loop_var: __read_ca_certificates_definitions_item
+  register: __contents_filetree_gateway_ca_certificates
+  failed_when: "'VARIABLE IS NOT DEFINED' in __contents_filetree_gateway_ca_certificates"
+
+- name: "Set CA Certificates Data Structure"
+  ansible.builtin.set_fact:
+    gateway_ca_certificates: >-
+      {{
+        __contents_filetree_gateway_ca_certificates.results |
+        rejectattr('ansible_facts.gateway_ca_certificates', 'undefined') |
+        map(attribute='ansible_facts.gateway_ca_certificates') |
+        ansible.builtin.flatten
+      }}
+  no_log: "{{ controller_configuration_filetree_read_secure_logging }}"
+  when:
+    - __contents_filetree_gateway_ca_certificates is defined
+    - __contents_filetree_gateway_ca_certificates.results is defined
+    - __contents_filetree_gateway_ca_certificates.results | length > 0
+...

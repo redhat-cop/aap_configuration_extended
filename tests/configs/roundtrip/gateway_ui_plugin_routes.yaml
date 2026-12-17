@@ -1,0 +1,10 @@
+---
+gateway_ui_plugin_routes:
+  - name: "my_plugin_route"
+    ui_plugin_path: "my_plugin"
+    http_port: "1"
+    service_cluster: "2"
+    service_port: 8080
+    is_service_https: false
+    order: 10
+...

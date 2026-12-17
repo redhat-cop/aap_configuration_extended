@@ -162,6 +162,7 @@ valid_tags:
   - gateway_applications
   - gateway_authenticator_maps
   - gateway_authenticators
+  - gateway_feature_flags
   - gateway_http_ports
   - gateway_organizations
   - gateway_role_definitions
@@ -172,8 +173,10 @@ valid_tags:
   - gateway_service_keys
   - gateway_service_nodes
   - gateway_services
+  - gateway_service_types
   - gateway_settings
   - gateway_teams
+  - gateway_ui_plugin_routes
   - gateway_users
   - eda
   - eda_credential_types

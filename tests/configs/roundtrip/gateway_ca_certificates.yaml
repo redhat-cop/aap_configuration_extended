@@ -1,0 +1,5 @@
+---
+gateway_ca_certificates:
+  - name: "Corporate Root CA"
+    sha256: "30f7493c18c034577680a08119ad6b5f7f0d8d13052a48c06f0c991ba6102c10"
+...
