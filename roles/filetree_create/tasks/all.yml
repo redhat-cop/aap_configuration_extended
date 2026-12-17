@@ -9,7 +9,7 @@
         gateway_organization_id: "{{ __gateway_org.id }}"
         gateway_organization_ansible_id: "{{ __gateway_org.ansible_id | default(none) }}"
       vars:
-        __gateway_org: "{{ lookup('ansible.platform.gateway_api', 'api/gateway/v1/organizations',
+        __gateway_org: "{{ lookup('ansible.platform.platform_api', 'api/gateway/v1/organizations',
                                     query_params={'name': organization_filter},
                                     host=aap_hostname, oauth_token=__filetree_create_oauth_token,
                                     verify_ssl=aap_validate_certs)
@@ -21,7 +21,7 @@
         controller_organization_id: "{{ __controller_org.id }}"
         controller_organization_ansible_id: "{{ __controller_org.ansible_id | default(none) }}"
       vars:
-        __controller_org: "{{ lookup('ansible.platform.gateway_api', 'api/controller/v2/organizations',
+        __controller_org: "{{ lookup('ansible.platform.platform_api', 'api/controller/v2/organizations',
                                     query_params={'name': organization_filter},
                                     host=aap_hostname, oauth_token=__filetree_create_oauth_token,
                                     verify_ssl=aap_validate_certs)
@@ -54,7 +54,7 @@
   block:
     - name: "Set the fact to control whether the PAH is available or not"
       ansible.builtin.set_fact:
-        __pah_available: "{{ 'galaxy' in lookup('ansible.platform.gateway_api', '/api/',
+        __pah_available: "{{ 'galaxy' in lookup('ansible.platform.platform_api', '/api/',
                        host=aap_hostname, oauth_token=__filetree_create_oauth_token,
                        verify_ssl=aap_validate_certs).apis }}"
 

@@ -34,7 +34,7 @@ controller_instance_groups: {{ [] if current_instance_groups_asset_value | lengt
 {%     endif %}
 {%   endif %}
 {%   if not __is_container_group %}
-{%     set __ig_instances = query('ansible.platform.gateway_api', ig.related.instances,
+{%     set __ig_instances = query('ansible.platform.platform_api', ig.related.instances,
                               host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                               return_all=true, max_objects=query_controller_api_max_objects) %}
 {%     if __ig_instances | length > 0 %}

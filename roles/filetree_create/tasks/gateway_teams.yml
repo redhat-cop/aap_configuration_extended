@@ -1,7 +1,7 @@
 ---
 - name: "Get current Teams from the Gateway API"
   ansible.builtin.set_fact:
-    gateway_teams_lookvar: "{{ query('ansible.platform.gateway_api', 'api/gateway/v1/teams/',
+    gateway_teams_lookvar: "{{ query('ansible.platform.platform_api', 'api/gateway/v1/teams/',
                                      query_params=(query_params | combine({'id': team_id} if team_id is defined else {},
                                        {'organization': gateway_organization_id} if gateway_organization_id is defined and team_id is not defined else {})),
                                      host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,

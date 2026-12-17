@@ -15,7 +15,7 @@ description:
     only Job Template (or approval) leaves remain.
   - Returns sorted lists of workflow names, job template names, and inventory names
     referenced on nodes.
-  - Uses the same Automation Platform Gateway client as C(ansible.platform.gateway_api)
+  - Uses the same Automation Platform Gateway client as C(ansible.platform.platform_api)
     so SSL and auth stay out of forked Ansible workers.
 options:
   _terms:

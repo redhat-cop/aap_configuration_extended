@@ -1,7 +1,7 @@
 ---
 - name: "Get current Notification Templates from the API"
   ansible.builtin.set_fact:
-    notification_templates_lookvar: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/notification_templates/',
+    notification_templates_lookvar: "{{ query('ansible.platform.platform_api', 'api/controller/v2/notification_templates/',
                                               query_params=(query_params | combine({'organization': controller_organization_id} if controller_organization_id is defined and notification_template_name is not defined and notification_template_names is not defined and notification_template_id is not defined and notification_template_ids is not defined else {},
                                                 {'name': notification_template_name} if notification_template_name is defined else {},
                                                 {'name__in': (notification_template_names | join(','))} if notification_template_names is defined and (notification_template_names | length) > 0 and notification_template_name is not defined else {},

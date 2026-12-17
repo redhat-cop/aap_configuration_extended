@@ -1,7 +1,7 @@
 ---
 - name: "Get the inventories from the API"
   ansible.builtin.set_fact:
-    inventory_lookvar: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/inventories/',
+    inventory_lookvar: "{{ query('ansible.platform.platform_api', 'api/controller/v2/inventories/',
                                  query_params=(query_params | combine({'organization': controller_organization_id} if controller_organization_id is defined and inventory_name is not defined and inventory_id is not defined else {},
                                    {'name': inventory_name} if inventory_name is defined else {},
                                    {'id': inventory_id} if inventory_id is defined and inventory_name is not defined else {})),
@@ -101,7 +101,7 @@
                                       if (flatten_output is not defined or (flatten_output | bool) == false)
                                       else
                                         output_path + '/controller_inventory_sources.yaml' }}"
-    current_inventory_sources_asset_value: "{{ query('ansible.platform.gateway_api', current_inventory_sources.related.inventory_sources,
+    current_inventory_sources_asset_value: "{{ query('ansible.platform.platform_api', current_inventory_sources.related.inventory_sources,
                                                     host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                     return_all=true, max_objects=query_controller_api_max_objects)
                                               if current_inventory_sources.has_inventory_sources else []
@@ -124,7 +124,7 @@
                           if (flatten_output is not defined or (flatten_output | bool) == false)
                           else
                             output_path + '/controller_hosts.yaml' }}"
-    current_hosts_asset_value: "{{ query('ansible.platform.gateway_api', current_inventory_hosts.related.hosts,
+    current_hosts_asset_value: "{{ query('ansible.platform.platform_api', current_inventory_hosts.related.hosts,
                                         query_params={'not__description': 'imported'},
                                         host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                         return_all=true, max_objects=query_controller_api_max_objects)
@@ -146,7 +146,7 @@
                           if (flatten_output is not defined or (flatten_output | bool) == false)
                           else
                             output_path + '/controller_groups.yaml' }}"
-    current_groups_asset_value: "{{ query('ansible.platform.gateway_api', current_inventory_groups.related.groups,
+    current_groups_asset_value: "{{ query('ansible.platform.platform_api', current_inventory_groups.related.groups,
                                           query_params={'not__description': 'imported'},
                                           host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                           return_all=true, max_objects=query_controller_api_max_objects)

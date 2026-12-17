@@ -35,7 +35,7 @@ controller_schedules:
 {%   elif organization_filter is defined and organization_filter | length > 0 %}
 {%     set _org.value = organization_filter %}
 {%   elif current_schedules_asset_value.related.unified_job_template is defined %}
-{%     set __ujt_for_org = query('ansible.platform.gateway_api', current_schedules_asset_value.related.unified_job_template,
+{%     set __ujt_for_org = query('ansible.platform.platform_api', current_schedules_asset_value.related.unified_job_template,
                                   host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs) %}
 {%     if (__ujt_for_org | length > 0) and __ujt_for_org[0].summary_fields.organization is defined %}
 {%       set _org.value = __ujt_for_org[0].summary_fields.organization.name %}
