@@ -1,0 +1,4 @@
+---
+bugfixes:
+  - "filetree_create - Skip empty ``limit``, ``job_tags`` and ``skip_tags`` on exported schedules. The API rejects these fields on system job schedules (such as the cleanup schedules) with ``Field is not allowed on launch``, so importing the exported files failed."
+...

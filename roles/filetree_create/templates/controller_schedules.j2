@@ -152,21 +152,21 @@ controller_schedules:
 {% endif %}
 {% if template_overrides_resources.schedule[current_schedules_asset_value.name].job_tags is defined
       or template_overrides_global.schedule.job_tags is defined
-      or current_schedules_asset_value.job_tags is defined %}
+      or (current_schedules_asset_value.job_tags | default('', true) | string | length > 0) %}
     job_tags: "{{ template_overrides_resources.schedule[current_schedules_asset_value.name].job_tags
                   | default(template_overrides_global.schedule.job_tags)
                   | default(current_schedules_asset_value.job_tags) }}"
 {% endif %}
 {% if template_overrides_resources.schedule[current_schedules_asset_value.name].skip_tags is defined
       or template_overrides_global.schedule.skip_tags is defined
-      or current_schedules_asset_value.skip_tags is defined %}
+      or (current_schedules_asset_value.skip_tags | default('', true) | string | length > 0) %}
     skip_tags: "{{ template_overrides_resources.schedule[current_schedules_asset_value.name].skip_tags
                    | default(template_overrides_global.schedule.skip_tags)
                    | default(current_schedules_asset_value.skip_tags) }}"
 {% endif %}
 {% if template_overrides_resources.schedule[current_schedules_asset_value.name].limit is defined
       or template_overrides_global.schedule.limit is defined
-      or current_schedules_asset_value.limit is defined %}
+      or (current_schedules_asset_value.limit | default('', true) | string | length > 0) %}
     limit: "{{ template_overrides_resources.schedule[current_schedules_asset_value.name].limit
                | default(template_overrides_global.schedule.limit)
                | default(current_schedules_asset_value.limit) }}"
