@@ -25,10 +25,10 @@ hub_collection_remotes: {{ [] if current_hub_collection_remotes_asset_value | le
 {%     endif %}
 {%     if exportval.should_export_field(__field_key, __field_value, __field_defaults) | trim == 'true' %}
 {%       if ns.first %}
-  - {{ export.render(__field_key, __field_value, indent=0, first=true, field_defaults=__field_defaults) | indent(width=4, first=false) }}
+  - {{ export.render(__field_key, __field_value, indent=0, first=true, field_defaults=__field_defaults) | indent(width=4, first=true) }}
 {%         set ns.first = false %}
 {%       else %}
-    {{ export.render(__field_key, __field_value, indent=0, first=true, field_defaults=__field_defaults) | indent(width=4, first=false) }}
+    {{ export.render(__field_key, __field_value, indent=0, first=true, field_defaults=__field_defaults) | indent(width=4, first=true) }}
 {%       endif %}
 {%     endif %}
 {%   endfor %}
