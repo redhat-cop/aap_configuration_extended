@@ -1,0 +1,2 @@
+bugfixes:
+  - filetree_create - Preserve empty controller and gateway setting values returned by the settings changed endpoints.
