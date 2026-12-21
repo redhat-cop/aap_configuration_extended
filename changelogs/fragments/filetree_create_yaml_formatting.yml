@@ -1,0 +1,2 @@
+bugfixes:
+  - Fix YAML formatting in filetree_create exports, including workflow node keys, nested field indentation, and blank lines in credential output.
