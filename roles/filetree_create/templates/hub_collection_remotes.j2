@@ -2,6 +2,8 @@
 {% import 'macros/export_value.j2' as exportval %}
 ---
 hub_collection_remotes: {{ [] if current_hub_collection_remotes_asset_value | length == 0 }}
+{% set __exportable_fields = ['name', 'url', 'auth_url', 'token', 'policy', 'requirements', 'requirements_file', 'username', 'password', 'tls_validation', 'client_key', 'client_cert', 'ca_cert', 'client_key_path', 'client_cert_path', 'ca_cert_path', 'download_concurrency', 'max_retries', 'rate_limit', 'signed_only', 'sync_dependencies', 'proxy_url', 'proxy_username', 'proxy_password', 'pulp_labels'] %}
+{% set __secret_fields = ['token', 'username', 'password', 'client_key', 'client_cert', 'proxy_password'] %}
 {% set __excluded_fields = ['pulp_href', 'pulp_created', 'pulp_last_updated', 'hidden_fields', 'last_sync_task'] %}
 {% set __field_defaults = {
   'auth_url': '', 'token': '', 'requirements': '', 'requirements_file': '',
@@ -13,9 +15,12 @@ hub_collection_remotes: {{ [] if current_hub_collection_remotes_asset_value | le
 } %}
 {% for current_collection_remote in current_hub_collection_remotes_asset_value %}
 {%   set ns = namespace(first=true) %}
-{%   for __map_item in (current_collection_remote | dict2items) if __map_item.key not in __excluded_fields %}
+{%   for __map_item in (current_collection_remote | dict2items) if __map_item.key in __exportable_fields and __map_item.key not in __excluded_fields %}
 {%     set __field_key = __map_item.key %}
 {%     set __field_value = __map_item.value %}
+{%     if __field_key in __secret_fields and __field_value is not none and __field_value != '' and secrets_as_variables | default(true) | bool %}
+{%       set __field_value = __field_value | infra.aap_configuration_extended.filetree_as_var('hub_collection_remotes', current_collection_remote.name, __field_key, true, secrets_as_variables_prefix) %}
+{%     endif %}
 {%     if __field_key == 'requirements_file' and __field_value is string and __field_value | length > 0 %}
 {%       set __field_value = __field_value | from_yaml %}
 {%     endif %}
