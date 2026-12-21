@@ -1,0 +1,5 @@
+---
+minor_changes:
+  - filetree_create - Export only Hub fields supported by the matching Configuration as Code objects, avoiding instance-generated identifiers and unsupported API fields.
+  - filetree_create - Export Hub registry and collection remote credentials as environment variable references when ``secrets_as_variables`` is enabled.
+  - filetree_create - Export EE repository options ``upstream_name``, ``include_tags``, and ``exclude_tags``.
