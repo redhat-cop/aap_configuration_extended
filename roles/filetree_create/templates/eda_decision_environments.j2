@@ -11,6 +11,9 @@ eda_decision_environments: {{ [] if current_eda_decision_environments_asset_valu
                      | default(eda_decision_environment.description) }}"
 {%   endif %}
     image_url: "{{ eda_decision_environment.image_url }}"
+{%   if eda_decision_environment.pull_policy is defined and eda_decision_environment.pull_policy not in __empty_values %}
+    pull_policy: "{{ eda_decision_environment.pull_policy }}"
+{%   endif %}
     organization: "{{ (query('ansible.platform.gateway_api', 'api/gateway/v1/organizations/',
                             host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                             return_all=true, max_objects=query_eda_api_max_objects) | selectattr('id', 'equalto', eda_decision_environment.organization_id) | first).name }}"
