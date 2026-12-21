@@ -50,18 +50,18 @@ options:
 EXAMPLES = """
 - name: Get the organization ID
   set_fact:
-    controller_organization_id: "{{ lookup('awx.awx.controller_api', 'organizations', query_params={ 'name': 'Default' },
+    controller_organization_id: "{{ lookup('ansible.platform.platform_api', 'organizations', service='controller', query_params={ 'name': 'Default' },
       host=aap_hostname, username=aap_username, password=aap_password, verify_ssl=false) }}"
 
 - name: "Get the API list of all Projects in the Default Organization"
   set_fact:
-    controller_api_results: "{{ lookup('awx.awx.controller_api', 'projects', query_params={ 'organization':
+    controller_api_results: "{{ lookup('ansible.platform.platform_api', 'controller_projects', query_params={ 'organization':
       controller_organization_id.id } ,host=aap_hostname, username=aap_username,
       password=aap_password, verify_ssl=false) }}"
 
 - name: "Get the API in a list form. Useful for making sure the results of one item is set to a list."
   set_fact:
-    controller_api_results: "{{ query('awx.awx.controller_api', 'inventories', query_params={ 'organization':
+    controller_api_results: "{{ query('ansible.platform.platform_api', 'inventories', query_params={ 'organization':
       controller_organization_id.id } ,host=aap_hostname, username=aap_username,
       password=aap_password, verify_ssl=false) }}"
 

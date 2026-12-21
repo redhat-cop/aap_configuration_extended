@@ -53,7 +53,7 @@
 {%   if selector.name is defined and selector.name in [none, ''] %}
 {{ undef(hint='Cannot resolve role definition for assignment ' ~ (assignment.id | default('unknown')) ~ ': missing role_definition id/name') | mandatory }}
 {%   endif %}
-{%   set definitions = query('ansible.platform.gateway_api',
+{%   set definitions = query('ansible.platform.platform_api',
        'api/gateway/v1/role_definitions/', query_params=selector,
        host=aap_hostname, oauth_token=__filetree_create_oauth_token,
        verify_ssl=aap_validate_certs, return_all=true,
@@ -105,12 +105,12 @@
 {# Numeric names can be real names: do not reject them solely for being numeric.
    When object_id is present, verify identity through the correct endpoint. #}
 {%   if object_id not in [none, ''] %}
-{%     set objects = query('ansible.platform.gateway_api', target.endpoint,
+{%     set objects = query('ansible.platform.platform_api', target.endpoint,
          query_params={'id': object_id}, host=aap_hostname,
          oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
          return_all=true, max_objects=query_controller_api_max_objects) %}
 {%     if objects | length != 1 or objects[0].name is not defined %}
-{%       set objects = query('ansible.platform.gateway_api', target.endpoint ~ (object_id | string) ~ '/',
+{%       set objects = query('ansible.platform.platform_api', target.endpoint ~ (object_id | string) ~ '/',
            host=aap_hostname, oauth_token=__filetree_create_oauth_token,
            verify_ssl=aap_validate_certs, return_all=true,
            max_objects=query_controller_api_max_objects) %}
@@ -128,7 +128,7 @@
              if (ct.value | string).startswith('shared.')
              else ('api/eda/v1/organizations/' if (ct.value | string).startswith('eda.')
                    else 'api/controller/v2/organizations/') %}
-{%         set _orgs = query('ansible.platform.gateway_api', _org_endpoint,
+{%         set _orgs = query('ansible.platform.platform_api', _org_endpoint,
              query_params={'id': _org_id}, host=aap_hostname,
              oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
              return_all=true, max_objects=query_controller_api_max_objects) %}
@@ -157,7 +157,7 @@
       and (target.inline_resource_type in __inline_types)
       and ((target.inline_input_tags | default([])) | intersect(__tags) | length > 0)
       and (target.related_object_roles not in [none, '', 'None']) %}
-{%   set __object_roles = query('ansible.platform.gateway_api', target.related_object_roles,
+{%   set __object_roles = query('ansible.platform.platform_api', target.related_object_roles,
         host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
         return_all=true, max_objects=query_controller_api_max_objects) %}
 {%   set __rd_name = assignment.summary_fields.role_definition.name | default('') %}
@@ -167,7 +167,7 @@
 {%       set __role_norm = __role.name | default('') | lower | regex_replace('[^a-z0-9]+', '') %}
 {%       if __role_norm != '' and (__rd_norm == __role_norm or __rd_norm.endswith(__role_norm)) %}
 {%         if assignee_kind == 'team' and __role.related.teams is defined %}
-{%           set __teams = query('ansible.platform.gateway_api', __role.related.teams,
+{%           set __teams = query('ansible.platform.platform_api', __role.related.teams,
                 host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                 return_all=true, max_objects=query_controller_api_max_objects)
                 | map(attribute='name') | list %}
@@ -175,7 +175,7 @@
 {%             set result.covered = true %}
 {%           endif %}
 {%         elif assignee_kind == 'user' and __role.related.users is defined %}
-{%           set __users = query('ansible.platform.gateway_api', __role.related.users,
+{%           set __users = query('ansible.platform.platform_api', __role.related.users,
                 host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                 return_all=true, max_objects=query_controller_api_max_objects)
                 | map(attribute='username') | list %}

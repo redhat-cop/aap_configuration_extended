@@ -1,7 +1,7 @@
 ---
 - name: "Get current Projects from the API"
   ansible.builtin.set_fact:
-    projects_lookvar: "{{ query('ansible.platform.gateway_api', 'api/eda/v1/projects/',
+    projects_lookvar: "{{ query('ansible.platform.platform_api', 'api/eda/v1/projects/',
                                 query_params=(query_params | combine({'id': project_id} if project_id is defined else {})),
                                 host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                 return_all=true, max_objects=query_eda_api_max_objects, errors='ignore')
@@ -35,13 +35,13 @@
             project_organization: "{{ current_projects_asset_value.organization_id | default(organization, true) }}"
             project_id: "{{ current_projects_asset_value.id }}"
             project_name: "{{ current_projects_asset_value.name | infra.aap_configuration_extended.filetree_safe_path_component }}"
-            query_notification_error: "{{ query('ansible.platform.gateway_api', current_projects_asset_value.related.notification_templates_error,
+            query_notification_error: "{{ query('ansible.platform.platform_api', current_projects_asset_value.related.notification_templates_error,
                              host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                              return_all=true, max_objects=query_eda_api_max_objects) }}"
-            query_notification_started: "{{ query('ansible.platform.gateway_api', current_projects_asset_value.related.notification_templates_started,
+            query_notification_started: "{{ query('ansible.platform.platform_api', current_projects_asset_value.related.notification_templates_started,
                              host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                              return_all=true, max_objects=query_eda_api_max_objects) }}"
-            query_notification_success: "{{ query('ansible.platform.gateway_api', current_projects_asset_value.related.notification_templates_success,
+            query_notification_success: "{{ query('ansible.platform.platform_api', current_projects_asset_value.related.notification_templates_success,
                              host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                              return_all=true, max_objects=query_eda_api_max_objects) }}"
             last_project: "{{ current_project_index == ((projects_lookvar | length) - 1) }}"
@@ -88,13 +88,13 @@
             project_id: "{{ current_projects_asset_value.id }}"
             project_name: "{{ current_projects_asset_value.name | infra.aap_configuration_extended.filetree_safe_path_component }}"
             __dest: "{{ output_path }}/{{ project_organization | infra.aap_configuration_extended.filetree_safe_path_component }}/{{ filetree_create_eda_projects }}/{{ (project_id ~ '_') if not (omit_id | default(false) | bool) else '' }}{{ project_name | infra.aap_configuration_extended.filetree_safe_path_component }}.yaml"
-            query_notification_error: "{{ query('ansible.platform.gateway_api', current_projects_asset_value.related.notification_templates_error,
+            query_notification_error: "{{ query('ansible.platform.platform_api', current_projects_asset_value.related.notification_templates_error,
                              host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                              return_all=true, max_objects=query_eda_api_max_objects) }}"
-            query_notification_started: "{{ query('ansible.platform.gateway_api', current_projects_asset_value.related.notification_templates_started,
+            query_notification_started: "{{ query('ansible.platform.platform_api', current_projects_asset_value.related.notification_templates_started,
                              host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                              return_all=true, max_objects=query_eda_api_max_objects) }}"
-            query_notification_success: "{{ query('ansible.platform.gateway_api', current_projects_asset_value.related.notification_templates_success,
+            query_notification_success: "{{ query('ansible.platform.platform_api', current_projects_asset_value.related.notification_templates_success,
                              host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                              return_all=true, max_objects=query_eda_api_max_objects) }}"
           loop: "{{ projects_lookvar }}"

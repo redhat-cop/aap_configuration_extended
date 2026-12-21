@@ -18,7 +18,7 @@
     aap_version: >-
       {{
         lookup(
-          'ansible.platform.gateway_api',
+          'ansible.platform.platform_api',
           'api/gateway/v1/ping',
           host=aap_hostname,
           oauth_token=__object_diff_oauth_token,

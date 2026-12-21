@@ -53,4 +53,4 @@ Those items can be separate issues/PRs if still needed; they are not blockers fo
 
 - [filetree_create README](../roles/filetree_create/README.md)
 - [filetree_read README](../roles/filetree_read/README.md)
-- [EXPORT_README.md](../EXPORT_README.md) (awx / ansible.controller export alternatives)
+- [EXPORT_README.md](../EXPORT_README.md) (awx / ansible.platform export alternatives)

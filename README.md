@@ -16,12 +16,11 @@ We are on the Ansible Forums and Matrix, if you want to discuss something, ask f
 
 ## Requirements
 
-The only one collection required by `infra.aap_configuration_extended` is the `infra.aap_configuration` (and that one is requiring other collections: ansible.platform, ansible.hub, ansible.controller and ansible.eda). You can copy this `requirements.yaml` file example:
+The only one collection required by `infra.aap_configuration_extended` is the `infra.aap_configuration` (and that one is requiring other collections: ansible.platform and ansible.hub). You can copy this `requirements.yaml` file example:
 
 ```yaml
 ---
 collections:
-  - name: ansible.controller
   - name: ansible.hub
   - name: ansible.platform
   - name: infra.aap_configuration
@@ -38,10 +37,8 @@ The **aap_config_vars** module (with a matching action plugin) loads the `config
 
 |                                      Collection Name                                |            Purpose            |
 |:-----------------------------------------------------------------------------------:|:-----------------------------:|
-| [ansible.platform repo](https://github.com/ansible/ansible.platform)                | gateway/platform modules      |
+| [ansible.platform repo](https://github.com/ansible/ansible.platform)                | Platform gateway, Automation controller and EDA modules |
 | [ansible.hub repo](https://github.com/ansible-collections/ansible_hub)              | Automation hub modules        |
-| [ansible.controller repo](https://github.com/ansible/awx/tree/devel/awx_collection) | Automation controller modules |
-| [ansible.eda repo](https://github.com/ansible/event-driven-ansible)                 | Event Driven Ansible modules  |
 
 ## Links to other Validated Configuration Collections for Ansible Automation Platform
 
@@ -93,7 +90,7 @@ See [using Ansible collections](https://docs.ansible.com/ansible/latest/user_gui
 
 ## Using this collection
 
-The awx.awx or ansible.controller collection must be invoked in the playbook in order for Ansible to pick up the correct modules to use.
+The ansible.platform collection must be invoked in the playbook in order for Ansible to pick up the correct modules to use.
 
 The following command will invoke the collection playbook. This is considered a starting point for the collection.
 
@@ -110,7 +107,7 @@ Otherwise it will look for the modules only in your base installation. If there 
   vars:
     controller_validate_certs: true
   collections:
-    - awx.awx
+    - ansible.platform
 ```
 
 Define following vars here, or in `controller_configs/controller_auth.yml`
@@ -146,7 +143,7 @@ Controller token module would be invoked with this code:
 
 ```yaml
     - name: Create a new token using controller username/password
-      awx.awx.token:
+      ansible.platform.token:
         description: 'Creating token to test controller jobs'
         scope: "write"
         state: present
@@ -173,7 +170,7 @@ To export objects already present in AAP into YAML for `infra.aap_configuration.
 ### Controller Export
 
 The awx command line can export json that is compatible with this collection.
-In addition there is an awx.awx/ansible.controller export module that use the awx command line to export.
+In addition there is an ansible.platform export module that exports Controller and Gateway resources.
 See [the export guide](https://github.com/redhat-cop/aap_configuration_extended/blob/devel/EXPORT_README.md) for more details
 
 ### Load configuration vars

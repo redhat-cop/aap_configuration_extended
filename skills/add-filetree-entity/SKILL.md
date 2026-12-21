@@ -54,7 +54,7 @@ Confirm the **CaC variable** in `infra.aap_configuration` (e.g. `controller_inst
 - **Names, never IDs (mandatory):** CaC identifies objects by **name**. In templates, related objects must use `summary_fields.*.name` (or equivalent name fields). Do **not** emit `id`, `*_id`, or `*_ids` into generated YAML. User-facing filters and examples must use `*_name` / `organization_filter` / `label_filter`, not numeric IDs. Prefer `omit_id: true` for output filenames.
 - **Peers** on instances: API returns `receptor_addresses` IDs. Query `api/controller/v2/receptor_addresses/`, map `id` → `summary_fields.instance.hostname` or `address`; export hostnames for `ansible.controller.instance`.
 - **Instances CaC fields**: at the top of `controller_instances.j2` define `__exportable_node_types` (`execution`, `hop`) and `__exportable_node_states` (`installed`, `deprovisioning`). Loop only over instances whose `node_type` is importable; do not export control/hybrid/controller nodes. Use `__empty_values` on optional scalars.
-- **Related objects**: use `query('ansible.platform.gateway_api', ...)` with `return_all=true`, `max_objects=query_controller_api_max_objects`. When selecting a subset for export, filter by **name** / `name__in` (or related URLs), not by numeric id in public vars.
+- **Related objects**: use `query('ansible.platform.platform_api', ...)` with `return_all=true`, `max_objects=query_controller_api_max_objects`. When selecting a subset for export, filter by **name** / `name__in` (or related URLs), not by numeric id in public vars.
 - **Secrets**: follow existing templates (`{%- raw -%}`, `secrets_as_variables`).
 
 ### 3. filetree_read (required for every new create entity)

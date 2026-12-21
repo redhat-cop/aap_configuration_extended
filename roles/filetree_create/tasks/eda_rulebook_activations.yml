@@ -1,7 +1,7 @@
 ---
 - name: "Get current Rulebook Activations from the API"
   ansible.builtin.set_fact:
-    rulebook_activations_lookvar: "{{ query('ansible.platform.gateway_api', 'api/eda/v1/activations/',
+    rulebook_activations_lookvar: "{{ query('ansible.platform.platform_api', 'api/eda/v1/activations/',
                                 query_params=(query_params | combine({'id': rulebook_activation_id} if rulebook_activation_id is defined else {})),
                                 host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                 return_all=true, max_objects=query_eda_api_max_objects, errors='ignore')
@@ -36,16 +36,16 @@
             # rulebook_activation_organization: "{{ current_rulebook_activations_asset_value.organization_id | default(organization, true) }}"
             # rulebook_activation_id: "{{ current_rulebook_activations_asset_value.id }}"
             # rulebook_activation_name: "{{ current_rulebook_activations_asset_value.name | infra.aap_configuration_extended.filetree_safe_path_component }}"
-            query_organization_name: "{{ (query('ansible.platform.gateway_api', 'api/eda/v1/organizations/' + current_rulebook_activations_asset_value.organization_id | string,
+            query_organization_name: "{{ (query('ansible.platform.platform_api', 'api/eda/v1/organizations/' + current_rulebook_activations_asset_value.organization_id | string,
                                                 host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                 return_all=true, max_objects=query_eda_api_max_objects) | first).name
                                      }}"
-            query_decision_environment_name: "{{ (query('ansible.platform.gateway_api', 'api/eda/v1/decision-environments/',
+            query_decision_environment_name: "{{ (query('ansible.platform.platform_api', 'api/eda/v1/decision-environments/',
                                                         query_params={'id': current_rulebook_activations_asset_value.decision_environment_id},
                                                         host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                         return_all=true, max_objects=query_eda_api_max_objects) | first).name
                                              }}"
-            query_project_name: "{{ (query('ansible.platform.gateway_api', 'api/eda/v1/projects/',
+            query_project_name: "{{ (query('ansible.platform.platform_api', 'api/eda/v1/projects/',
                                            query_params={'id': current_rulebook_activations_asset_value.project_id},
                                            host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                            return_all=true, max_objects=query_eda_api_max_objects) | first).name
@@ -94,16 +94,16 @@
             rulebook_activation_id: "{{ current_rulebook_activations_asset_value.id }}"
             rulebook_activation_name: "{{ current_rulebook_activations_asset_value.name | infra.aap_configuration_extended.filetree_safe_path_component }}"
             __dest: "{{ output_path }}/{{ rulebook_activation_organization | infra.aap_configuration_extended.filetree_safe_path_component }}/{{ filetree_create_eda_rulebook_activations }}/{{ (rulebook_activation_id ~ '_') if not (omit_id | default(false) | bool) else '' }}{{ rulebook_activation_name | infra.aap_configuration_extended.filetree_safe_path_component }}.yaml"
-            query_organization_name: "{{ (query('ansible.platform.gateway_api', 'api/eda/v1/organizations/' + current_rulebook_activations_asset_value.organization_id | string,
+            query_organization_name: "{{ (query('ansible.platform.platform_api', 'api/eda/v1/organizations/' + current_rulebook_activations_asset_value.organization_id | string,
                                                 host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                 return_all=true, max_objects=query_eda_api_max_objects) | first).name
                                      }}"
-            query_decision_environment_name: "{{ (query('ansible.platform.gateway_api', 'api/eda/v1/decision-environments/',
+            query_decision_environment_name: "{{ (query('ansible.platform.platform_api', 'api/eda/v1/decision-environments/',
                                                        query_params={'id': current_rulebook_activations_asset_value.decision_environment_id},
                                                        host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                        return_all=true, max_objects=query_eda_api_max_objects) | first).name
                                              }}"
-            query_project_name: "{{ (query('ansible.platform.gateway_api', 'api/eda/v1/projects/',
+            query_project_name: "{{ (query('ansible.platform.platform_api', 'api/eda/v1/projects/',
                                            query_params={'id': current_rulebook_activations_asset_value.project_id},
                                            host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                            return_all=true, max_objects=query_eda_api_max_objects) | first).name

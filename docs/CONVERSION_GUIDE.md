@@ -2,11 +2,11 @@
 
 ## REQUIREMENTS
 
-The AWX.AWX OR ANSIBLE.CONTROLLER collections MUST be installed in order for this collection to work. It is recommended they be invoked in the playbook in the following way.
+The ANSIBLE.PLATFORM collection MUST be installed in order for this collection to work. It is recommended they be invoked in the playbook in the following way.
 
 ## Using this collection
 
-The awx.awx or ansible.controller collection must be invoked in the playbook in order for ansible to pick up the correct modules to use.
+The ansible.platform collection must be invoked in the playbook in order for ansible to pick up the correct modules to use.
 
 Otherwise it will look for the modules only in your base installation. If there are errors complaining about "couldn't resolve module/action" this is the most likely cause.
 
@@ -17,7 +17,7 @@ Otherwise it will look for the modules only in your base installation. If there 
   vars:
     controller_validate_certs: false
   collections:
-    - awx.awx
+    - ansible.platform
     - infra.aap_configuration_extended
 ```
 

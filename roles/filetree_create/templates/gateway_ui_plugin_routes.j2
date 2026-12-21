@@ -1,0 +1,55 @@
+---
+gateway_ui_plugin_routes: {{ [] if current_gateway_ui_plugin_routes_asset_value | length == 0 }}
+{% set __empty_values = [None, '', "None", [], {}, [{}]] %}
+{% for current_ui_plugin_route in current_gateway_ui_plugin_routes_asset_value %}
+  - name: "{{ template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].name
+                     | default(template_overrides_global.gateway_ui_plugin_route.name)
+                     | default(current_ui_plugin_route.name) }}"
+{%   if template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].description
+                     | default(template_overrides_global.gateway_ui_plugin_route.description)
+                     | default(current_ui_plugin_route.description) not in __empty_values %}
+    description: "{{ template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].description
+                     | default(template_overrides_global.gateway_ui_plugin_route.description)
+                     | default(current_ui_plugin_route.description) }}"
+{%   endif %}
+    ui_plugin_path: "{{ template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].ui_plugin_path
+                     | default(template_overrides_global.gateway_ui_plugin_route.ui_plugin_path)
+                     | default(current_ui_plugin_route.ui_plugin_path) }}"
+    http_port: "{{ template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].http_port
+                     | default(template_overrides_global.gateway_ui_plugin_route.http_port)
+                     | default(current_ui_plugin_route.http_port) }}"
+    service_cluster: "{{ template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].service_cluster
+                     | default(template_overrides_global.gateway_ui_plugin_route.service_cluster)
+                     | default(current_ui_plugin_route.service_cluster) }}"
+    service_port: "{{ template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].service_port
+                     | default(template_overrides_global.gateway_ui_plugin_route.service_port)
+                     | default(current_ui_plugin_route.service_port) }}"
+    is_service_https: "{{ template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].is_service_https
+                     | default(template_overrides_global.gateway_ui_plugin_route.is_service_https)
+                     | default(current_ui_plugin_route.is_service_https) }}"
+{%   if template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].node_tags
+                     | default(template_overrides_global.gateway_ui_plugin_route.node_tags)
+                     | default(current_ui_plugin_route.node_tags) not in __empty_values %}
+    node_tags: "{{ template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].node_tags
+                     | default(template_overrides_global.gateway_ui_plugin_route.node_tags)
+                     | default(current_ui_plugin_route.node_tags) }}"
+{%   endif %}
+    order: "{{ template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].order
+                     | default(template_overrides_global.gateway_ui_plugin_route.order)
+                     | default(current_ui_plugin_route.order) }}"
+{%   if template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].request_timeout_seconds
+                     | default(template_overrides_global.gateway_ui_plugin_route.request_timeout_seconds)
+                     | default(current_ui_plugin_route.request_timeout_seconds) not in __empty_values %}
+    request_timeout_seconds: "{{ template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].request_timeout_seconds
+                     | default(template_overrides_global.gateway_ui_plugin_route.request_timeout_seconds)
+                     | default(current_ui_plugin_route.request_timeout_seconds) }}"
+{%   endif %}
+{%   if template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].idle_timeout_seconds
+                     | default(template_overrides_global.gateway_ui_plugin_route.idle_timeout_seconds)
+                     | default(current_ui_plugin_route.idle_timeout_seconds) not in __empty_values %}
+    idle_timeout_seconds: "{{ template_overrides_resources.gateway_ui_plugin_route[current_ui_plugin_route.name].idle_timeout_seconds
+                     | default(template_overrides_global.gateway_ui_plugin_route.idle_timeout_seconds)
+                     | default(current_ui_plugin_route.idle_timeout_seconds) }}"
+{%   endif %}
+{% endfor %}
+...

@@ -94,6 +94,10 @@
     filetree_aap_organizations: *roundtrip_configs_path
     filetree_aap_applications: *roundtrip_configs_path
     filetree_gateway_http_ports: *roundtrip_configs_path
+    filetree_gateway_ca_certificates: *roundtrip_configs_path
+    filetree_gateway_feature_flags: *roundtrip_configs_path
+    filetree_gateway_service_types: *roundtrip_configs_path
+    filetree_gateway_ui_plugin_routes: *roundtrip_configs_path
     filetree_gateway_service_clusters: *roundtrip_configs_path
     filetree_gateway_service_keys: *roundtrip_configs_path
     filetree_gateway_service_nodes: *roundtrip_configs_path

@@ -5,7 +5,6 @@ The role `filetree_create` is intended to be used as the first step to begin usi
 ## Requirements
 
 - for Red Hat Ansible Automation Platform >= 2.5, collections:
-  - [ansible.controller](https://console.redhat.com/ansible/automation-hub/repo/published/ansible/controller), and
   - [ansible.platform](https://console.redhat.com/ansible/automation-hub/repo/published/ansible/platform/)
 
 ## Role Variables
