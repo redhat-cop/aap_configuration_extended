@@ -5,7 +5,9 @@ gateway_settings:
 {% if not (settings_export_from_changed | default(false)) %}
 {%   set __empty_values = __empty_values + [''] %}
 {% endif %}
-{% for key,value in all_settings[0].items() if value not in __empty_values %}
+{% set __api_settings = all_settings[0] | default({}) %}
+{% set __has_changed_settings = settings_export_from_changed | default(false) | bool %}
+{% for key,value in __api_settings.items() if __has_changed_settings or value not in __empty_values %}
 {%   set __is_secret = (value is string) and ('$encrypted$' in value) %}
 {%   set __gs_secret = __is_secret and (secrets_as_variables | default(true) | bool) and not (show_encrypted | default(false) | bool) %}
 {%   if value is mapping or value | type_debug == "list" %}
