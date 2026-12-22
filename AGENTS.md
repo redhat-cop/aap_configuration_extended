@@ -32,3 +32,10 @@ When asked to run a PR's test plan locally, follow [.cursor/skills/pr-test-plan/
 ## Code quality (SonarQube)
 
 - Python changes must leave **SonarQube / SonarLint with zero reported issues** before merge.
+
+## Style rules
+
+- One line per action: what was done and the result.
+- Do not explain the process. No intermediate summaries.
+- If a command runs, say "done" or the error. Nothing else.
+- Max 2 lines of text between tool calls.
