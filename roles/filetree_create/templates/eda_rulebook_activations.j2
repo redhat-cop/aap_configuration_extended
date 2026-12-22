@@ -4,59 +4,55 @@ eda_rulebook_activations:
 {% endif %}
 {% set __empty_values = [None, '', "None", [], {}, [{}]] %}
   - name: "{{ current_rulebook_activations_asset_value.name }}"
-{% if template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].description
-                     | default(template_overrides_global.eda_rulebook_activation.description)
-                     | default(current_rulebook_activations_asset_value.description) not in __empty_values %}
-    description: "{{ template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].description
-                     | default(template_overrides_global.eda_rulebook_activation.description)
-                     | default(current_rulebook_activations_asset_value.description) }}"
+{% if current_rulebook_activations_asset_value.description is defined and current_rulebook_activations_asset_value.description not in __empty_values %}
+    description: "{{ current_rulebook_activations_asset_value.description }}"
 {% endif %}
-{% if template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].is_enabled is defined
-      or template_overrides_global.eda_rulebook_activation.is_enabled is defined
-      or current_rulebook_activations_asset_value.is_enabled %}
-    is_enabled: "{{ template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].is_enabled
-                    | default(template_overrides_global.eda_rulebook_activation.is_enabled)
-                    | default(current_rulebook_activations_asset_value.is_enabled) }}"
-{% endif %}
-{% if template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].status is defined
-      or template_overrides_global.eda_status is defined
-      or current_rulebook_activations_asset_value.status is defined %}
-    status: "{{ template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].status
-                | default(template_overrides_global.eda_status)
-                | default(current_rulebook_activations_asset_value.status) }}"
-{% endif %}
-{% if template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].git_hash is defined
-      or template_overrides_global.git_hash is defined
-      or current_rulebook_activations_asset_value.git_hash is defined %}
-    scm_branch: "{{ template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].git_hash
-                    | default(template_overrides_global.eda_rulebook_activation.git_hash)
-                    | default(current_rulebook_activations_asset_value.git_hash) }}"
-{% endif %}
-{% if template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].rulebook_name is defined
-      or template_overrides_global.eda_rulebook_activation.rulebook_name is defined
-      or current_rulebook_activations_asset_value.rulebook_name is defined %}
+    organization: "{{ query_organization_name }}"
+    project: "{{ query_project_name }}"
+    decision_environment: "{{ query_decision_environment_name }}"
+{% if current_rulebook_activations_asset_value.rulebook_name is defined and current_rulebook_activations_asset_value.rulebook_name not in __empty_values %}
     rulebook: "{{ current_rulebook_activations_asset_value.rulebook_name }}"
 {% endif %}
-{% if template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].organization_name is defined
-      or template_overrides_global.eda_rulebook_activation.organization_name is defined
-      or query_organization_name is defined %}
-    organization_name: "{{ template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].organization_name
-                           | default(template_overrides_global.eda_rulebook_activation.organization_name)
-                           | default(query_organization_name) }}"
+{% if current_rulebook_activations_asset_value.restart_policy is defined and current_rulebook_activations_asset_value.restart_policy not in __empty_values %}
+    restart_policy: "{{ current_rulebook_activations_asset_value.restart_policy }}"
 {% endif %}
-{% if template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].project_name is defined
-      or template_overrides_global.eda_rulebook_activation.project_name is defined
-      or query_project_name is defined %}
-    project_name: "{{ template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].project_name
-                                   | default(template_overrides_global.eda_rulebook_activation.project_name)
-                                   | default(query_project_name) }}"
+{% if current_rulebook_activations_asset_value.restart_on_project_update is defined %}
+    restart_on_project_update: {{ current_rulebook_activations_asset_value.restart_on_project_update | bool | lower }}
 {% endif %}
-{% if template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].decision_environment is defined
-      or template_overrides_global.eda_rulebook_activation.decision_environment is defined
-      or query_decision_environment_name is defined %}
-    decision_environment: "{{ template_overrides_resources.eda_rulebook_activation[current_rulebook_activations_asset_value.name].decision_environment
-                                   | default(template_overrides_global.eda_rulebook_activation.decision_environment)
-                                   | default(query_decision_environment_name) }}"
+{% if current_rulebook_activations_asset_value.extra_var is defined and current_rulebook_activations_asset_value.extra_var not in __empty_values %}
+    extra_vars: {{ current_rulebook_activations_asset_value.extra_var | to_json }}
+{% endif %}
+{% if current_rulebook_activations_asset_value.log_level is defined and current_rulebook_activations_asset_value.log_level not in __empty_values %}
+    log_level: "{{ current_rulebook_activations_asset_value.log_level }}"
+{% endif %}
+{% if current_rulebook_activations_asset_value.enable_persistence is defined %}
+    enable_persistence: {{ current_rulebook_activations_asset_value.enable_persistence | bool | lower }}
+{% endif %}
+{% if current_rulebook_activations_asset_value.is_enabled is defined %}
+    enabled: {{ current_rulebook_activations_asset_value.is_enabled | bool | lower }}
+{% endif %}
+{% if current_rulebook_activations_asset_value.eda_credentials is defined and current_rulebook_activations_asset_value.eda_credentials | length > 0 %}
+    eda_credentials:
+{%   for credential in current_rulebook_activations_asset_value.eda_credentials %}
+      - "{{ credential.name if credential is mapping else (query('ansible.platform.gateway_api', 'api/eda/v1/eda-credentials/',
+           query_params={'id': credential}, host=aap_hostname, oauth_token=__filetree_create_oauth_token,
+           verify_ssl=aap_validate_certs, return_all=true, max_objects=query_eda_api_max_objects) | first).name }}"
+{%   endfor %}
+{% endif %}
+{% if current_rulebook_activations_asset_value.event_streams is defined and current_rulebook_activations_asset_value.event_streams | length > 0 %}
+    event_streams:
+{%   for event_stream in current_rulebook_activations_asset_value.event_streams %}
+      - event_stream: "{{ event_stream.event_stream if event_stream is mapping and event_stream.event_stream is defined else (event_stream.name if event_stream is mapping and event_stream.name is defined else (query('ansible.platform.gateway_api', 'api/eda/v1/event-streams/',
+           query_params={'id': event_stream.id if event_stream is mapping else event_stream}, host=aap_hostname,
+           oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs, return_all=true,
+           max_objects=query_eda_api_max_objects) | first).name) }}"
+{%       if event_stream is mapping and event_stream.source_name is defined %}
+        source_name: "{{ event_stream.source_name }}"
+{%       endif %}
+{%       if event_stream is mapping and event_stream.source_index is defined %}
+        source_index: {{ event_stream.source_index }}
+{%       endif %}
+{%   endfor %}
 {% endif %}
 {% if last_rulebook_activation | default(true) | bool %}
 ...

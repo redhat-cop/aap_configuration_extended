@@ -2,11 +2,12 @@
 {% import 'macros/export_value.j2' as exportval %}
 ---
 hub_collection_repositories: {{ [] if current_hub_collection_repositories_asset_value | length == 0 }}
+{% set __exportable_fields = ['name', 'description', 'retain_repo_versions', 'pulp_labels', 'distribution', 'private', 'remote', 'update', 'wait', 'interval', 'timeout', 'sync'] %}
 {% set __excluded_fields = ['pulp_href', 'pulp_created', 'pulp_last_updated', 'versions_href', 'latest_version_href', 'repository'] %}
 {% set __field_defaults = {'description': '', 'pulp_labels': ''} %}
 {% for current_collection_repository in current_hub_collection_repositories_asset_value %}
 {%   set ns = namespace(first=true) %}
-{%   for __map_item in (current_collection_repository | dict2items) if __map_item.key not in __excluded_fields %}
+{%   for __map_item in (current_collection_repository | dict2items) if __map_item.key in __exportable_fields and __map_item.key not in __excluded_fields %}
 {%     if exportval.should_export_field(__map_item.key, __map_item.value, __field_defaults) | trim == 'true' %}
 {%       if ns.first %}
   - {{ export.render(__map_item.key, __map_item.value, indent=0, first=true, field_defaults=__field_defaults) }}

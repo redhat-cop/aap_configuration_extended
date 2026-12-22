@@ -1,0 +1,3 @@
+---
+bugfixes:
+  - "Fix EDA filetree exports to use infra.aap_configuration field names and preserve supported settings."

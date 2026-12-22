@@ -2,15 +2,16 @@
 {% import 'macros/export_value.j2' as exportval %}
 ---
 hub_namespaces: {{ [] if current_hub_namespaces_asset_value | length == 0 }}
+{% set __exportable_fields = ['name', 'new_name', 'description', 'company', 'email', 'avatar_url', 'resources', 'links', 'groups'] %}
 {% set __excluded_fields = ['id', 'pulp_href', 'related_fields', 'metadata_sha256', 'avatar_sha256'] %}
 {% for current_namespace in current_hub_namespaces_asset_value %}
 {%   set __current_namespace_details = lookup('ansible.platform.gateway_api', 'api/galaxy/_ui/v1/namespaces/' + current_namespace.name,
                                               host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                               return_all=true, max_objects=query_hub_api_max_objects) %}
 {%   set ns = namespace(first=true) %}
-{%   for __map_item in (__current_namespace_details | dict2items) if __map_item.key not in __excluded_fields %}
+{%   for __map_item in (__current_namespace_details | dict2items) if __map_item.key in __exportable_fields and __map_item.key not in __excluded_fields %}
 {%     set __field_value = [] if (__map_item.key == 'links' and __map_item.value is string) else __map_item.value %}
-{%     if exportval.should_export_field(__map_item.key, __field_value, {}) | trim == 'true' %}
+{%     if exportval.should_export_field(__map_item.key, __field_value, {}) | trim == 'true' and not (__map_item.key == 'avatar_url' and __field_value is string and __field_value is search('[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}')) %}
 {%       if ns.first %}
 {%         if __map_item.key == 'resources' %}
   - {{ __map_item.key }}: |

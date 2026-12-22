@@ -4,42 +4,30 @@ eda_projects:
 {% endif %}
 {% set __empty_values = [None, '', "None", [], {}, [{}]] %}
   - name: "{{ current_projects_asset_value.name }}"
-{% if template_overrides_resources.eda_project[current_projects_asset_value.name].description
-                     | default(template_overrides_global.eda_project.description)
-                     | default(current_projects_asset_value.description) not in __empty_values %}
-    description: "{{ template_overrides_resources.eda_project[current_projects_asset_value.name].description
-                     | default(template_overrides_global.eda_project.description)
-                     | default(current_projects_asset_value.description) }}"
+{% if current_projects_asset_value.description is defined and current_projects_asset_value.description not in __empty_values %}
+    description: "{{ current_projects_asset_value.description }}"
 {% endif %}
-    organization: "{{ current_projects_asset_value.organization_id
-                      | default(organization if organization != 'ORGANIZATIONLESS'
-                                else 'ToDo: The project \'' + current_projects_asset_value.name + '\' must have an organization') }}"
-{% if template_overrides_resources.eda_project[current_projects_asset_value.name].scm_type is defined
-      or template_overrides_global.eda_project.scm_type is defined
-      or current_projects_asset_value.scm_type %}
-    scm_type: "{{ template_overrides_resources.eda_project[current_projects_asset_value.name].scm_type
-                  | default(template_overrides_global.eda_project.scm_type)
-                  | default(current_projects_asset_value.scm_type) }}"
-{% if template_overrides_resources.eda_project[current_projects_asset_value.name].scm_credential is defined
-      or template_overrides_global.eda_scm_credential is defined
-      or current_projects_asset_value.summary_fields.credential is defined %}
-    scm_credential: "{{ template_overrides_resources.eda_project[current_projects_asset_value.name].scm_credential
-                        | default(template_overrides_global.eda_scm_credential)
-                        | default(current_projects_asset_value.summary_fields.credential.name) }}"
+    organization: "{{ (query('ansible.platform.gateway_api', 'api/eda/v1/organizations/',
+                            host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
+                            return_all=true, max_objects=query_eda_api_max_objects)
+                      | selectattr('id', 'equalto', current_projects_asset_value.organization_id) | first).name }}"
+{% if current_projects_asset_value.url is defined and current_projects_asset_value.url not in __empty_values %}
+    scm_url: "{{ current_projects_asset_value.url }}"
 {% endif %}
-    scm_branch: "{{ template_overrides_resources.eda_project[current_projects_asset_value.name].scm_branch
-                    | default(template_overrides_global.eda_project.scm_branch)
-                    | default(current_projects_asset_value.scm_branch) }}"
-    scm_refspec: "{{ template_overrides_resources.eda_project[current_projects_asset_value.name].scm_refspec
-                     | default(template_overrides_global.eda_project.scm_refspec)
-                     | default(current_projects_asset_value.scm_refspec) }}"
+{% if current_projects_asset_value.scm_branch is defined and current_projects_asset_value.scm_branch not in __empty_values %}
+    scm_branch: "{{ current_projects_asset_value.scm_branch }}"
 {% endif %}
-{% if (template_overrides_resources.eda_project[current_projects_asset_value.name].default_environment is defined
-      or template_overrides_global.eda_project.default_environment is defined
-      or current_job_templates_asset_value.summary_fields.default_environment is defined) %}
-    default_environment: "{{ template_overrides_resources.eda_project[current_projects_asset_value.name].default_environment
-                             | default(template_overrides_global.eda_project.default_environment)
-                             | default(current_job_templates_asset_value.summary_fields.default_environment.name) }}"
+{% if current_projects_asset_value.scm_refspec is defined and current_projects_asset_value.scm_refspec not in __empty_values %}
+    scm_refspec: "{{ current_projects_asset_value.scm_refspec }}"
+{% endif %}
+{% if current_projects_asset_value.update_revision_on_launch is defined %}
+    update_revision_on_launch: {{ current_projects_asset_value.update_revision_on_launch | bool | lower }}
+{% endif %}
+{% if current_projects_asset_value.sync is defined %}
+    sync: {{ current_projects_asset_value.sync | bool | lower }}
+{% endif %}
+{% if current_projects_asset_value.summary_fields.credential.name is defined and current_projects_asset_value.summary_fields.credential.name not in __empty_values %}
+    credential: "{{ current_projects_asset_value.summary_fields.credential.name }}"
 {% endif %}
 {% if last_project | default(true) | bool %}
 ...
