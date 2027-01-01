@@ -4,6 +4,27 @@ infra.aap\_configuration\_extended Release Notes
 
 .. contents:: Topics
 
+v4.14.0
+=======
+
+Minor Changes
+-------------
+
+- filetree_create - Export EE repository options ``upstream_name``, ``include_tags``, and ``exclude_tags``.
+- filetree_create - Export Hub registry and collection remote credentials as environment variable references when ``secrets_as_variables`` is enabled.
+- filetree_create - Export only Hub fields supported by the matching Configuration as Code objects, avoiding instance-generated identifiers and unsupported API fields.
+
+Bugfixes
+--------
+
+- Fix EDA filetree exports to use infra.aap_configuration field names and preserve supported settings.
+- Fix YAML formatting in filetree_create exports, including workflow node keys, nested field indentation, and blank lines in credential output.
+- filetree_create - Gateway user export tolerates API user objects missing ``authenticators`` / ``authenticator_uid`` (Organization Admin org-member listings) and uses ``username`` consistently for overrides (https://github.com/redhat-cop/aap_configuration_extended/issues/403).
+- filetree_create - Preserve empty controller and gateway setting values returned by the settings changed endpoints.
+- filetree_create - Restrict ``gateway_applications`` export to superusers. AAP 2.5+ platform gateway OAuth application access rules list Platform administrators and Platform auditors only (Organization Admins are not included); see https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.5/html/access_management_and_authentication/gw-token-based-authentication (https://github.com/redhat-cop/aap_configuration_extended/issues/403).
+- filetree_create - When ``organization_filter`` is set, skip platform-global exports (settings, credential types, gateway infra/auth maps, hub, instances), export organization member users only, omit platform-global role assignments (for example Platform Auditor), and soft-skip settings API denials only on HTTP 403 / permission denied (other query failures still fail the export) for Organization Admins (https://github.com/redhat-cop/aap_configuration_extended/issues/403).
+- filetree_create - omit AAP credential input validation metadata from controller and EDA credential type exports.
+
 v4.13.3
 =======
 
